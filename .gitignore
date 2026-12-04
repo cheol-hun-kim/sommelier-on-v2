@@ -5,8 +5,9 @@ node_modules/
 dist/
 dist-ssr/
 
-# Raw extraction artifacts
+# Raw extraction artifacts & local reference docs
 scripts/extracted_cannonau.json
+reference/
 
 # Environment variables (never commit secrets)
 .env

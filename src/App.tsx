@@ -1,31 +1,35 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import {
-  IMPORTER_CANNONAU,
+  INITIAL_PARTNERS,
   INITIAL_PRODUCERS,
   INITIAL_REGIONS,
-  INITIAL_SHIPMENTS,
-  INITIAL_VENUE,
+  INITIAL_SOMMELIER_NOTES,
+  INITIAL_SUB_AREAS,
+  INITIAL_VENUES,
   INITIAL_WINES,
-  TOTAL_REFERENCE_RESTAURANTS,
-} from './data/cannonauPortfolio';
+} from './data/storycellarData';
 import type {
+  AppCenter,
   Language,
-  ShipmentRecord,
+  RegionInfo,
+  SommelierNote,
   ThemeMode,
   VenueProfile,
-  VenueWineSelection,
-  WineCard,
-  WorkspaceRole,
+  VenueWineItem,
+  WineItem,
+  WineTypeCode,
 } from './types/storycellar';
 import { SommelierBrandEmblem } from './components/BrandVectors';
 import { GuestView } from './components/GuestView';
 import { VenueView } from './components/VenueView';
-import { ImporterView } from './components/ImporterView';
+import { PartnerView } from './components/PartnerView';
+import { OpsView } from './components/OpsView';
 
-const LS_WINES = 'sommon_v2_wines_v2';
-const LS_VENUE = 'sommon_v2_venue_v1';
-const LS_SHIPMENTS = 'sommon_v2_shipments_v1';
+const LS_WINES = 'sommon_v3_wines_108';
+const LS_VENUES = 'sommon_v3_venues_5';
+const LS_NOTES = 'sommon_v3_somm_notes';
+const LS_REGIONS = 'sommon_v3_regions';
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -41,28 +45,47 @@ export const App: React.FC = () => {
   const [lang, setLang] = useState<Language>('ko');
   const [theme, setTheme] = useState<ThemeMode>('ivory');
 
-  // Parse initial URL query (?portfolio=cannonau or ?role=importer|venue)
-  const initialQuery = (() => {
-    if (typeof window === 'undefined') return { role: 'guest' as WorkspaceRole, importerPreview: false };
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('portfolio') === 'cannonau') {
-      return { role: 'guest' as WorkspaceRole, importerPreview: true };
+  const initialParams = (() => {
+    if (typeof window === 'undefined') {
+      return {
+        center: 'guest' as AppCenter,
+        venueId: 'antonios',
+        importerPreviewId: null as string | null,
+      };
     }
-    const r = params.get('role');
-    if (r === 'venue' || r === 'importer') {
-      return { role: r as WorkspaceRole, importerPreview: false };
+    const p = new URLSearchParams(window.location.search);
+    const portfolio = p.get('portfolio');
+    if (portfolio) {
+      return {
+        center: 'guest' as AppCenter,
+        venueId: 'antonios',
+        importerPreviewId: portfolio,
+      };
     }
-    return { role: 'guest' as WorkspaceRole, importerPreview: false };
+    const c = p.get('center');
+    const center: AppCenter =
+      c === 'venue' || c === 'partner' || c === 'ops' ? c : 'guest';
+    const venueId = p.get('venue') || 'antonios';
+    return { center, venueId, importerPreviewId: null as string | null };
   })();
 
-  const [role, setRole] = useState<WorkspaceRole>(initialQuery.role);
-  const [importerPreview, setImporterPreview] = useState<boolean>(initialQuery.importerPreview);
+  const [center, setCenter] = useState<AppCenter>(initialParams.center);
+  const [activeVenueId, setActiveVenueId] = useState<string>(initialParams.venueId);
+  const [activePartnerId, setActivePartnerId] = useState<string>('cannonau');
+  const [importerPreviewId, setImporterPreviewId] = useState<string | null>(
+    initialParams.importerPreviewId
+  );
 
-  // Single Source of Truth: Shared Importer Portfolio -> Connected Venues -> Guest QR
-  const [wines, setWines] = useState<WineCard[]>(() => readStorage(LS_WINES, INITIAL_WINES));
-  const [venue, setVenue] = useState<VenueProfile>(() => readStorage(LS_VENUE, INITIAL_VENUE));
-  const [shipments, setShipments] = useState<ShipmentRecord[]>(() =>
-    readStorage(LS_SHIPMENTS, INITIAL_SHIPMENTS)
+  // Single Source of Truth across all 4 Centers
+  const [wines, setWines] = useState<WineItem[]>(() => readStorage(LS_WINES, INITIAL_WINES));
+  const [venues, setVenues] = useState<VenueProfile[]>(() =>
+    readStorage(LS_VENUES, INITIAL_VENUES)
+  );
+  const [sommelierNotes, setSommelierNotes] = useState<SommelierNote[]>(() =>
+    readStorage(LS_NOTES, INITIAL_SOMMELIER_NOTES)
+  );
+  const [regions, setRegions] = useState<RegionInfo[]>(() =>
+    readStorage(LS_REGIONS, INITIAL_REGIONS)
   );
 
   useEffect(() => {
@@ -73,104 +96,186 @@ export const App: React.FC = () => {
     try {
       window.localStorage.setItem(LS_WINES, JSON.stringify(wines));
     } catch {
-      // ignore quota
+      // ignore
     }
   }, [wines]);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(LS_VENUE, JSON.stringify(venue));
+      window.localStorage.setItem(LS_VENUES, JSON.stringify(venues));
     } catch {
-      // ignore quota
+      // ignore
     }
-  }, [venue]);
+  }, [venues]);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(LS_SHIPMENTS, JSON.stringify(shipments));
+      window.localStorage.setItem(LS_NOTES, JSON.stringify(sommelierNotes));
     } catch {
-      // ignore quota
+      // ignore
     }
-  }, [shipments]);
+  }, [sommelierNotes]);
 
-  const handleUpdateWine = (wineId: string, patch: Partial<WineCard>) => {
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LS_REGIONS, JSON.stringify(regions));
+    } catch {
+      // ignore
+    }
+  }, [regions]);
+
+  const activeVenue = venues.find((v) => v.id === activeVenueId) ?? venues[0];
+
+  const handleUpdateWine = (wineId: string, patch: Partial<WineItem>) => {
     setWines((prev) => prev.map((w) => (w.id === wineId ? { ...w, ...patch } : w)));
   };
 
-  const handleToggleVenueWine = (wineId: string) => {
-    setVenue((prev) => {
-      const existing = prev.selections[wineId];
-      if (existing?.enabled) {
+  const handleRecordWineView = (wineId: string) => {
+    setWines((prev) =>
+      prev.map((w) => (w.id === wineId ? { ...w, viewsCount: w.viewsCount + 1 } : w))
+    );
+  };
+
+  const handleToggleVenueWine = (venueId: string, wineId: string) => {
+    setVenues((prev) =>
+      prev.map((v) => {
+        if (v.id !== venueId) return v;
+        const exists = v.items.some((it) => it.id === wineId);
         return {
-          ...prev,
-          selections: {
-            ...prev.selections,
-            [wineId]: { ...existing, enabled: false },
-          },
+          ...v,
+          items: exists
+            ? v.items.filter((it) => it.id !== wineId)
+            : [{ id: wineId, serve: 'bottle', show: true, price: '' }, ...v.items],
         };
-      }
-      return {
-        ...prev,
-        selections: {
-          ...prev.selections,
-          [wineId]: existing
-            ? { ...existing, enabled: true, visibleToGuest: true }
-            : {
-                wineId,
-                enabled: true,
-                byGlass: false,
-                byBottle: true,
-                bottlePrice: 145000,
-                visibleToGuest: true,
-              },
-        },
-      };
-    });
+      })
+    );
   };
 
-  const handleUpdateVenueSelection = (
+  const handleUpdateVenueWine = (
+    venueId: string,
     wineId: string,
-    patch: Partial<VenueWineSelection>
+    patch: Partial<VenueWineItem>
   ) => {
-    setVenue((prev) => {
-      const current = prev.selections[wineId] ?? {
-        wineId,
-        enabled: true,
-        byGlass: false,
-        byBottle: true,
-        bottlePrice: 145000,
-        visibleToGuest: true,
-      };
-      return {
-        ...prev,
-        selections: {
-          ...prev.selections,
-          [wineId]: { ...current, ...patch },
-        },
-      };
+    setVenues((prev) =>
+      prev.map((v) => {
+        if (v.id !== venueId) return v;
+        return {
+          ...v,
+          items: v.items.map((it) => (it.id === wineId ? { ...it, ...patch } : it)),
+        };
+      })
+    );
+  };
+
+  const handleAddDirectWine = (
+    venueId: string,
+    input: {
+      name: string;
+      producerName: string;
+      vint: string;
+      type: WineTypeCode;
+      grapes: string;
+      region: string;
+    }
+  ) => {
+    const newId = `direct_${Date.now()}`;
+    const newWine: WineItem = {
+      id: newId,
+      p: '',
+      imp: 'custom',
+      name: input.name,
+      vint: input.vint,
+      type: input.type,
+      grapes: input.grapes,
+      app: input.region,
+      alc: '',
+      vines: '',
+      vin: '',
+      aging: '',
+      pair: '',
+      notes: '',
+      story: '',
+      tags: ['직접 추가 · 확인 중'],
+      refs: [],
+      photo: '',
+      saleState: 'selling',
+      saleNotice: '',
+      isDirectAdded: true,
+      directProducerName: input.producerName,
+      directRegion: input.region,
+      reviewStatus: 'pending',
+      viewsCount: 0,
+    };
+    setWines((prev) => [newWine, ...prev]);
+    setVenues((prev) =>
+      prev.map((v) =>
+        v.id === venueId
+          ? {
+              ...v,
+              items: [{ id: newId, serve: 'bottle', show: true, price: '' }, ...v.items],
+            }
+          : v
+      )
+    );
+  };
+
+  const handleSaveSommelierNote = (note: SommelierNote) => {
+    setSommelierNotes((prev) => {
+      const exists = prev.some((n) => n.key === note.key);
+      return exists ? prev.map((n) => (n.key === note.key ? note : n)) : [note, ...prev];
     });
   };
 
-  const handleAddShipment = (record: Omit<ShipmentRecord, 'id'>) => {
-    setShipments((prev) => [{ id: `sh_${Date.now()}`, ...record }, ...prev]);
+  const handleApproveDirectWine = (wineId: string, action: 'approve' | 'hide') => {
+    setWines((prev) =>
+      prev.map((w) =>
+        w.id === wineId
+          ? {
+              ...w,
+              reviewStatus: action === 'approve' ? 'approved' : 'hidden',
+              isDirectAdded: action === 'approve' ? false : w.isDirectAdded,
+              tags: action === 'approve' ? [] : w.tags,
+            }
+          : w
+      )
+    );
   };
 
-  const switchRole = (nextRole: WorkspaceRole, nextImporterPreview = false) => {
-    setRole(nextRole);
-    setImporterPreview(nextImporterPreview);
+  const handleReviewSommelierNote = (noteKey: string, status: 'approved' | 'pending') => {
+    setSommelierNotes((prev) =>
+      prev.map((n) => (n.key === noteKey ? { ...n, status } : n))
+    );
+  };
+
+  const handleConfirmRegionDraft = (regionId: string) => {
+    setRegions((prev) =>
+      prev.map((r) => (r.id === regionId ? { ...r, isDraft: false } : r))
+    );
+  };
+
+  const switchCenter = (nextCenter: AppCenter, previewImp: string | null = null) => {
+    setCenter(nextCenter);
+    setImporterPreviewId(previewImp);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const previewImporter = importerPreviewId
+    ? INITIAL_PARTNERS.find((p) => p.id === importerPreviewId)
+    : null;
+
+  const guestViewWines = importerPreviewId
+    ? wines.filter((w) => w.imp === importerPreviewId)
+    : wines;
+
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      {/* Minimal Single-Row Header (Existing Sommelier On Theme) */}
+      {/* Clean Single-Row Editorial Header (Sommelier On Theme Preserved) */}
       <header className="no-print sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-          {/* Left: Brand Lockup + Subtle Context */}
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => switchRole('guest', false)}
+              onClick={() => switchCenter('guest', null)}
               className="brand-lockup text-[19px] font-bold tracking-tight text-[#6B1D2F] dark:text-[#F0B4C2]"
             >
               <SommelierBrandEmblem className="h-5 w-5" />
@@ -183,60 +288,55 @@ export const App: React.FC = () => {
             <span className="hidden h-4 w-px bg-[var(--border-subtle)] sm:inline-block" />
 
             <span className="hidden text-[12px] font-medium text-[var(--text-secondary)] sm:inline">
-              {role === 'importer' || importerPreview
-                ? lang === 'ko'
-                  ? IMPORTER_CANNONAU.nameKo
-                  : IMPORTER_CANNONAU.nameEn
-                : lang === 'ko'
-                  ? `${venue.nameKo} · 테이블 ${venue.tableNo}`
-                  : `${venue.nameEn} · Table ${venue.tableNo}`}
+              {previewImporter
+                ? `${previewImporter.name} · 공개 포트폴리오`
+                : center === 'guest'
+                  ? activeVenue.name
+                  : center === 'venue'
+                    ? `${activeVenue.name} · 매장 센터`
+                    : center === 'partner'
+                      ? '파트너 센터'
+                      : '운영 센터'}
             </span>
           </div>
 
-          {/* Right: Role return button (only when in operator/preview mode) + Icon Theme + KR/EN */}
           <div className="flex items-center gap-2">
-            {importerPreview && role === 'guest' && (
+            {/* Return button when previewing importer portfolio */}
+            {previewImporter && center === 'guest' && (
               <button
                 type="button"
-                onClick={() => switchRole('importer', false)}
+                onClick={() => switchCenter('partner', null)}
                 className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-card-tint)] px-3 py-1 text-[12px] font-semibold text-[#6B1D2F] dark:text-[#F4B8C6]"
               >
-                <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>{lang === 'ko' ? '수입사 화면' : 'Importer'}</span>
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>파트너 센터로</span>
               </button>
             )}
 
-            {role !== 'guest' && (
+            {/* Center Switcher shown ONLY inside operator centers (hidden on Guest QR!) */}
+            {center !== 'guest' && (
               <div className="inline-flex items-center rounded-full bg-[var(--bg-secondary)] p-0.5 text-[11px] font-semibold shadow-xs">
-                <button
-                  type="button"
-                  onClick={() => switchRole('guest', false)}
-                  className="rounded-full px-2.5 py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  {lang === 'ko' ? '손님 QR' : 'Guest'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => switchRole('venue', false)}
-                  className={`rounded-full px-2.5 py-1 ${
-                    role === 'venue'
-                      ? 'bg-[var(--bg-card-tint)] text-[#6B1D2F] dark:text-[#F4B8C6]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {lang === 'ko' ? '업장' : 'Venue'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => switchRole('importer', false)}
-                  className={`rounded-full px-2.5 py-1 ${
-                    role === 'importer'
-                      ? 'bg-[var(--bg-card-tint)] text-[#6B1D2F] dark:text-[#F4B8C6]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {lang === 'ko' ? '수입사' : 'Importer'}
-                </button>
+                {(
+                  [
+                    ['guest', '손님 QR'],
+                    ['venue', '매장 센터'],
+                    ['partner', '파트너 센터'],
+                    ['ops', '운영 센터'],
+                  ] as Array<[AppCenter, string]>
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => switchCenter(key, null)}
+                    className={`rounded-full px-2.5 py-1 transition-colors ${
+                      center === key
+                        ? 'bg-[var(--bg-card-tint)] text-[#6B1D2F] dark:text-[#F4B8C6]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
             )}
 
@@ -244,7 +344,7 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => setTheme((prev) => (prev === 'ivory' ? 'dark' : 'ivory'))}
               title={theme === 'ivory' ? '다크 모드' : '베이지 모드'}
-              aria-label={theme === 'ivory' ? 'Switch to dark mode' : 'Switch to light mode'}
+              aria-label="테마 전환"
               className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]"
             >
               {theme === 'ivory' ? (
@@ -254,7 +354,7 @@ export const App: React.FC = () => {
               )}
             </button>
 
-            <div className="inline-flex items-center text-[11px] font-semibold" role="group" aria-label="Language">
+            <div className="inline-flex items-center text-[11px] font-semibold">
               <button
                 type="button"
                 onClick={() => setLang('ko')}
@@ -285,89 +385,104 @@ export const App: React.FC = () => {
 
       {/* Main Content */}
       <main className="flex-1">
-        {role === 'guest' && (
+        {center === 'guest' && (
           <GuestView
             lang={lang}
-            venue={venue}
-            wines={wines}
+            venue={activeVenue}
+            wines={guestViewWines}
             producers={INITIAL_PRODUCERS}
-            regions={INITIAL_REGIONS}
-            isImporterPreview={importerPreview}
-            importerName={IMPORTER_CANNONAU.nameEn}
+            regions={regions}
+            subAreas={INITIAL_SUB_AREAS}
+            sommelierNotes={sommelierNotes}
+            isImporterPreview={Boolean(previewImporter)}
+            importerTitle={previewImporter?.en || previewImporter?.name}
+            onRecordWineView={handleRecordWineView}
           />
         )}
 
-        {role === 'venue' && (
+        {center === 'venue' && (
           <VenueView
             lang={lang}
-            venue={venue}
+            venues={venues}
+            activeVenue={activeVenue}
+            onSelectVenue={setActiveVenueId}
             wines={wines}
             producers={INITIAL_PRODUCERS}
-            onToggleWine={handleToggleVenueWine}
-            onUpdateSelection={handleUpdateVenueSelection}
-            onPreviewGuest={() => switchRole('guest', false)}
+            regions={regions}
+            partners={INITIAL_PARTNERS}
+            sommelierNotes={sommelierNotes}
+            onToggleVenueWine={handleToggleVenueWine}
+            onUpdateVenueWine={handleUpdateVenueWine}
+            onAddDirectWine={handleAddDirectWine}
+            onPreviewGuest={() => switchCenter('guest', null)}
           />
         )}
 
-        {role === 'importer' && (
-          <ImporterView
+        {center === 'partner' && (
+          <PartnerView
             lang={lang}
-            importer={IMPORTER_CANNONAU}
+            partners={INITIAL_PARTNERS}
+            activePartnerId={activePartnerId}
+            onSelectPartner={setActivePartnerId}
             wines={wines}
             producers={INITIAL_PRODUCERS}
-            totalRefRestaurants={TOTAL_REFERENCE_RESTAURANTS}
-            shipments={shipments}
+            regions={regions}
+            venues={venues}
+            sommelierNotes={sommelierNotes}
             onUpdateWine={handleUpdateWine}
-            onAddShipment={handleAddShipment}
-            onOpenPublicPortfolio={() => switchRole('guest', true)}
+            onSaveSommelierNote={handleSaveSommelierNote}
+            onOpenPublicPortfolio={(impId) => switchCenter('guest', impId)}
+          />
+        )}
+
+        {center === 'ops' && (
+          <OpsView
+            partners={INITIAL_PARTNERS}
+            venues={venues}
+            wines={wines}
+            producers={INITIAL_PRODUCERS}
+            regions={regions}
+            subAreas={INITIAL_SUB_AREAS}
+            sommelierNotes={sommelierNotes}
+            onApproveDirectWine={handleApproveDirectWine}
+            onReviewSommelierNote={handleReviewSommelierNote}
+            onConfirmRegionDraft={handleConfirmRegionDraft}
           />
         )}
       </main>
 
-      {/* Quiet Editorial Footer — Role Switcher stays unobtrusive on Guest QR */}
-      <footer className="no-print mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-5 text-[11px] text-[var(--text-secondary)] sm:px-6">
+      {/* Quiet Editorial Footer — Clean access to all 4 centers without cluttering Guest QR */}
+      <footer className="no-print mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-5 text-[11px] text-[var(--text-secondary)] sm:px-6">
         <span>
           {lang === 'ko'
-            ? '소믈리에온 SOMMON · 생산자의 이야기를 업장의 테이블까지'
+            ? '소믈리에온 SOMMON · 생산자의 이야기를 매장의 테이블까지'
             : 'SOMMON · From artisanal producers to every dining table'}
         </span>
 
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => switchRole('guest', false)}
-            className={`underline-offset-4 hover:underline ${
-              role === 'guest' && !importerPreview
-                ? 'font-bold text-[#6B1D2F] dark:text-[#F4B8C6]'
-                : 'text-[var(--text-secondary)]'
-            }`}
-          >
-            {lang === 'ko' ? '손님 QR 화면' : 'Guest QR'}
-          </button>
-          <span className="text-[var(--text-muted)]">·</span>
-          <button
-            type="button"
-            onClick={() => switchRole('venue', false)}
-            className={`underline-offset-4 hover:underline ${
-              role === 'venue'
-                ? 'font-bold text-[#6B1D2F] dark:text-[#F4B8C6]'
-                : 'text-[var(--text-secondary)]'
-            }`}
-          >
-            {lang === 'ko' ? '업장 운영' : 'Venue Admin'}
-          </button>
-          <span className="text-[var(--text-muted)]">·</span>
-          <button
-            type="button"
-            onClick={() => switchRole('importer', false)}
-            className={`underline-offset-4 hover:underline ${
-              role === 'importer'
-                ? 'font-bold text-[#6B1D2F] dark:text-[#F4B8C6]'
-                : 'text-[var(--text-secondary)]'
-            }`}
-          >
-            {lang === 'ko' ? '수입사 운영 (CANNONAU)' : 'Importer Admin'}
-          </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {(
+            [
+              ['guest', '손님 화면'],
+              ['venue', '매장 센터'],
+              ['partner', '파트너 센터'],
+              ['ops', '운영 센터'],
+            ] as Array<[AppCenter, string]>
+          ).map(([key, label], idx) => (
+            <React.Fragment key={key}>
+              {idx > 0 && <span className="text-[var(--text-muted)]">·</span>}
+              <button
+                type="button"
+                onClick={() => switchCenter(key, null)}
+                className={`underline-offset-4 hover:underline ${
+                  center === key && !previewImporter
+                    ? 'font-bold text-[#6B1D2F] dark:text-[#F4B8C6]'
+                    : 'text-[var(--text-secondary)]'
+                }`}
+              >
+                {label}
+              </button>
+            </React.Fragment>
+          ))}
         </div>
       </footer>
     </div>
