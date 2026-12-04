@@ -84,6 +84,16 @@ export const WineMapSvg: React.FC<WineMapSvgProps> = ({
                 className={onSelectRegion ? 'cursor-pointer' : undefined}
                 role={onSelectRegion ? 'button' : undefined}
                 tabIndex={onSelectRegion ? 0 : undefined}
+                onKeyDown={
+                  onSelectRegion
+                    ? (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onSelectRegion(reg.id);
+                        }
+                      }
+                    : undefined
+                }
               >
                 {active && (
                   <circle cx={reg.mapX} cy={reg.mapY} r="15" fill="#6B1D2F" fillOpacity="0.2" />
@@ -208,6 +218,16 @@ export const WineMapSvg: React.FC<WineMapSvgProps> = ({
               className={onSelectRegion ? 'cursor-pointer' : undefined}
               role={onSelectRegion ? 'button' : undefined}
               tabIndex={onSelectRegion ? 0 : undefined}
+              onKeyDown={
+                onSelectRegion
+                  ? (e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onSelectRegion(reg.id);
+                      }
+                    }
+                  : undefined
+              }
             >
               {active && (
                 <circle cx={reg.mapX} cy={reg.mapY} r="14" fill="#6B1D2F" fillOpacity="0.2" />

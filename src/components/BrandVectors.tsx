@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { encode as encodeQr } from 'uqr';
 
 export const SommelierBrandEmblem: React.FC<{ className?: string }> = ({
   className = 'h-6 w-6 shrink-0',
@@ -54,52 +55,40 @@ export const CountryFlag: React.FC<{ code: 'IT' | 'SI' | 'FR'; className?: strin
   );
 };
 
-/** Deterministic crisp SVG QR visual seeded from URL for print menus and share links */
+/** Scannable ISO/IEC 18004 SVG QR code for print menus and share links */
 export const QrVisualSvg: React.FC<{ seed: string; size?: number }> = ({
   seed,
   size = 84,
 }) => {
-  let hash = 2166136261;
-  for (let i = 0; i < seed.length; i += 1) {
-    hash ^= seed.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  const grid = 21;
-  const cells: Array<[number, number]> = [];
-  const isFinder = (r: number, c: number) =>
-    (r < 7 && c < 7) || (r < 7 && c >= grid - 7) || (r >= grid - 7 && c < 7);
-
-  for (let r = 0; r < grid; r += 1) {
-    for (let c = 0; c < grid; c += 1) {
-      if (isFinder(r, c)) continue;
-      const bit = ((hash >>> ((r * 7 + c * 13) % 24)) ^ (r * 3 + c * 5)) & 1;
-      if (bit === 1) cells.push([r, c]);
+  const { gridSize, pathData } = useMemo(() => {
+    const encoded = encodeQr(seed || 'https://sommelier-on-v2.onrender.com/', {
+      ecc: 'M',
+      border: 2,
+    });
+    const parts: string[] = [];
+    for (let r = 0; r < encoded.size; r += 1) {
+      const row = encoded.data[r];
+      for (let c = 0; c < encoded.size; c += 1) {
+        if (row[c]) {
+          parts.push(`M${c},${r}h1v1h-1z`);
+        }
+      }
     }
-  }
+    return { gridSize: encoded.size, pathData: parts.join('') };
+  }, [seed]);
 
   return (
     <svg
       width={size}
       height={size}
-      viewBox={`0 0 ${grid} ${grid}`}
-      className="rounded-lg bg-white p-1.5"
+      viewBox={`0 0 ${gridSize} ${gridSize}`}
+      shapeRendering="crispEdges"
+      className="rounded-lg bg-white"
+      role="img"
       aria-label="QR Code"
     >
-      <rect width={grid} height={grid} fill="#FFFFFF" />
-      {[
-        [0, 0],
-        [0, grid - 7],
-        [grid - 7, 0],
-      ].map(([r, c], idx) => (
-        <g key={idx} transform={`translate(${c},${r})`}>
-          <rect width="7" height="7" fill="#1C191A" />
-          <rect x="1" y="1" width="5" height="5" fill="#FFFFFF" />
-          <rect x="2" y="2" width="3" height="3" fill="#1C191A" />
-        </g>
-      ))}
-      {cells.map(([r, c]) => (
-        <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#1C191A" />
-      ))}
+      <rect width={gridSize} height={gridSize} fill="#FFFFFF" />
+      <path d={pathData} fill="#1C191A" />
     </svg>
   );
 };

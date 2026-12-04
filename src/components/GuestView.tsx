@@ -188,7 +188,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
         <button
           type="button"
           onClick={() => setActiveProducerId(null)}
-          className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-3.5 py-1.5 text-[12px] font-semibold text-[var(--text-primary)] shadow-xs transition-colors hover:bg-[var(--bg-tertiary)]"
+          className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-3.5 py-1.5 text-[12px] font-semibold text-[var(--text-primary)] shadow-sm transition-colors hover:bg-[var(--bg-tertiary)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
           <span>{lang === 'ko' ? '뒤로' : 'Back'}</span>
@@ -279,7 +279,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                       key={photo}
                       src={photo}
                       alt={`${activeProducer.name} ${idx + 1}`}
-                      className="h-36 w-44 shrink-0 rounded-2xl object-cover shadow-xs"
+                      className="h-36 w-44 shrink-0 rounded-2xl object-cover shadow-sm"
                     />
                   ))}
                 </div>

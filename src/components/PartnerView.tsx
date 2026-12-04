@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BarChart3,
   Check,
@@ -195,6 +195,34 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
     ? wines.find((w) => w.id === selectedWineId) ?? null
     : filteredWines[0] ?? null;
 
+  const noteToastTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (noteToastTimerRef.current) window.clearTimeout(noteToastTimerRef.current);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!selectedWine) {
+      setNotePick('');
+      setNoteTaste('');
+      setNotePair('');
+      setNoteServe('');
+      setNotePitch('');
+      return;
+    }
+    const existingNote = noteByWineId[selectedWine.id];
+    setNotePick(existingNote?.pick ?? '');
+    setNoteTaste(existingNote?.taste ?? '');
+    setNotePair(existingNote?.pair ?? '');
+    setNoteServe(existingNote?.serve ?? '');
+    setNotePitch(existingNote?.pitch ?? '');
+    setNoteSavedToast(false);
+  }, [selectedWine?.id, noteByWineId]);
+
   const selectWineRow = (w: WineItem) => {
     setSelectedWineId(w.id);
     setIsEditingWine(false);
@@ -253,7 +281,8 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
       status: 'pending', // 운영 센터 검수 대기 후 공개!
     });
     setNoteSavedToast(true);
-    window.setTimeout(() => setNoteSavedToast(false), 2600);
+    if (noteToastTimerRef.current) window.clearTimeout(noteToastTimerRef.current);
+    noteToastTimerRef.current = window.setTimeout(() => setNoteSavedToast(false), 2600);
   };
 
   // Connected venues for this importer (No shipment/transaction records — Section 7)
@@ -660,7 +689,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                       onClick={() => setSaleTab('selling')}
                       className={`rounded-lg px-3 py-1 ${
                         saleTab === 'selling'
-                          ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                          ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                           : 'text-[var(--text-secondary)]'
                       }`}
                     >
@@ -671,7 +700,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                       onClick={() => setSaleTab('discontinued')}
                       className={`rounded-lg px-3 py-1 ${
                         saleTab === 'discontinued'
-                          ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                          ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                           : 'text-[var(--text-secondary)]'
                       }`}
                     >
@@ -734,7 +763,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                       onClick={() => setGroupByProducer(true)}
                       className={`rounded-lg px-2.5 py-1 ${
                         groupByProducer
-                          ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                          ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                           : 'text-[var(--text-secondary)]'
                       }`}
                     >
@@ -745,7 +774,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                       onClick={() => setGroupByProducer(false)}
                       className={`rounded-lg px-2.5 py-1 ${
                         !groupByProducer
-                          ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                          ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                           : 'text-[var(--text-secondary)]'
                       }`}
                     >
@@ -1268,7 +1297,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
       {/* Share Sales QR Modal */}
       {shareModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setShareModalOpen(false)}
@@ -1305,7 +1334,8 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                 onClick={() => {
                   void navigator.clipboard?.writeText(shareUrl);
                   setCopiedLink(true);
-                  window.setTimeout(() => setCopiedLink(false), 2000);
+                  if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+                  copyTimerRef.current = window.setTimeout(() => setCopiedLink(false), 2000);
                 }}
                 data-surface="accent"
                 className="btn-accent inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 font-semibold"

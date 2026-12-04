@@ -103,7 +103,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
           </p>
         </div>
 
-        <div className="inline-flex rounded-2xl bg-[var(--bg-secondary)] p-1 text-[12px] font-semibold shadow-xs">
+        <div className="inline-flex rounded-2xl bg-[var(--bg-secondary)] p-1 text-[12px] font-semibold shadow-sm">
           {(
             [
               ['overview', LayoutDashboard, '현황'],

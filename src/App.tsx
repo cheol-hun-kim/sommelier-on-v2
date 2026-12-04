@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import {
   INITIAL_PARTNERS,
@@ -22,9 +22,16 @@ import type {
 } from './types/storycellar';
 import { SommelierBrandEmblem } from './components/BrandVectors';
 import { GuestView } from './components/GuestView';
-import { VenueView } from './components/VenueView';
-import { PartnerView } from './components/PartnerView';
-import { OpsView } from './components/OpsView';
+
+const VenueView = React.lazy(() =>
+  import('./components/VenueView').then((m) => ({ default: m.VenueView }))
+);
+const PartnerView = React.lazy(() =>
+  import('./components/PartnerView').then((m) => ({ default: m.PartnerView }))
+);
+const OpsView = React.lazy(() =>
+  import('./components/OpsView').then((m) => ({ default: m.OpsView }))
+);
 
 const LS_WINES = 'sommon_v3_wines_108';
 const LS_VENUES = 'sommon_v3_venues_5';
@@ -45,12 +52,13 @@ export const App: React.FC = () => {
   const [lang, setLang] = useState<Language>('ko');
   const [theme, setTheme] = useState<ThemeMode>('ivory');
 
-  const initialParams = (() => {
+  const initialParams = useMemo(() => {
     if (typeof window === 'undefined') {
       return {
         center: 'guest' as AppCenter,
         venueId: 'antonios',
         importerPreviewId: null as string | null,
+        venueTab: 'pick' as 'pick' | 'list' | 'menu' | 'cards',
       };
     }
     const p = new URLSearchParams(window.location.search);
@@ -60,14 +68,18 @@ export const App: React.FC = () => {
         center: 'guest' as AppCenter,
         venueId: 'antonios',
         importerPreviewId: portfolio,
+        venueTab: 'pick' as 'pick' | 'list' | 'menu' | 'cards',
       };
     }
     const c = p.get('center');
     const center: AppCenter =
       c === 'venue' || c === 'partner' || c === 'ops' ? c : 'guest';
     const venueId = p.get('venue') || 'antonios';
-    return { center, venueId, importerPreviewId: null as string | null };
-  })();
+    const t = p.get('tab');
+    const venueTab: 'pick' | 'list' | 'menu' | 'cards' =
+      t === 'list' || t === 'menu' || t === 'cards' ? t : 'pick';
+    return { center, venueId, importerPreviewId: null as string | null, venueTab };
+  }, []);
 
   const [center, setCenter] = useState<AppCenter>(initialParams.center);
   const [activeVenueId, setActiveVenueId] = useState<string>(initialParams.venueId);
@@ -92,15 +104,31 @@ export const App: React.FC = () => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
+  const didMountWines = useRef(false);
+  const didMountVenues = useRef(false);
+  const didMountNotes = useRef(false);
+  const didMountRegions = useRef(false);
+
   useEffect(() => {
-    try {
-      window.localStorage.setItem(LS_WINES, JSON.stringify(wines));
-    } catch {
-      // ignore
+    if (!didMountWines.current) {
+      didMountWines.current = true;
+      return;
     }
+    const timer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(LS_WINES, JSON.stringify(wines));
+      } catch {
+        // ignore
+      }
+    }, 300);
+    return () => window.clearTimeout(timer);
   }, [wines]);
 
   useEffect(() => {
+    if (!didMountVenues.current) {
+      didMountVenues.current = true;
+      return;
+    }
     try {
       window.localStorage.setItem(LS_VENUES, JSON.stringify(venues));
     } catch {
@@ -109,6 +137,10 @@ export const App: React.FC = () => {
   }, [venues]);
 
   useEffect(() => {
+    if (!didMountNotes.current) {
+      didMountNotes.current = true;
+      return;
+    }
     try {
       window.localStorage.setItem(LS_NOTES, JSON.stringify(sommelierNotes));
     } catch {
@@ -117,6 +149,10 @@ export const App: React.FC = () => {
   }, [sommelierNotes]);
 
   useEffect(() => {
+    if (!didMountRegions.current) {
+      didMountRegions.current = true;
+      return;
+    }
     try {
       window.localStorage.setItem(LS_REGIONS, JSON.stringify(regions));
     } catch {
@@ -315,7 +351,7 @@ export const App: React.FC = () => {
 
             {/* Center Switcher shown ONLY inside operator centers (hidden on Guest QR!) */}
             {center !== 'guest' && (
-              <div className="inline-flex items-center rounded-full bg-[var(--bg-secondary)] p-0.5 text-[11px] font-semibold shadow-xs">
+              <div className="inline-flex items-center rounded-full bg-[var(--bg-secondary)] p-0.5 text-[11px] font-semibold shadow-sm">
                 {(
                   [
                     ['guest', '손님 QR'],
@@ -400,55 +436,64 @@ export const App: React.FC = () => {
           />
         )}
 
-        {center === 'venue' && (
-          <VenueView
-            lang={lang}
-            venues={venues}
-            activeVenue={activeVenue}
-            onSelectVenue={setActiveVenueId}
-            wines={wines}
-            producers={INITIAL_PRODUCERS}
-            regions={regions}
-            partners={INITIAL_PARTNERS}
-            sommelierNotes={sommelierNotes}
-            onToggleVenueWine={handleToggleVenueWine}
-            onUpdateVenueWine={handleUpdateVenueWine}
-            onAddDirectWine={handleAddDirectWine}
-            onPreviewGuest={() => switchCenter('guest', null)}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-7xl px-4 py-12 text-center text-xs text-[var(--text-secondary)]">
+              불러오는 중...
+            </div>
+          }
+        >
+          {center === 'venue' && (
+            <VenueView
+              lang={lang}
+              initialTab={initialParams.venueTab}
+              venues={venues}
+              activeVenue={activeVenue}
+              onSelectVenue={setActiveVenueId}
+              wines={wines}
+              producers={INITIAL_PRODUCERS}
+              regions={regions}
+              partners={INITIAL_PARTNERS}
+              sommelierNotes={sommelierNotes}
+              onToggleVenueWine={handleToggleVenueWine}
+              onUpdateVenueWine={handleUpdateVenueWine}
+              onAddDirectWine={handleAddDirectWine}
+              onPreviewGuest={() => switchCenter('guest', null)}
+            />
+          )}
 
-        {center === 'partner' && (
-          <PartnerView
-            lang={lang}
-            partners={INITIAL_PARTNERS}
-            activePartnerId={activePartnerId}
-            onSelectPartner={setActivePartnerId}
-            wines={wines}
-            producers={INITIAL_PRODUCERS}
-            regions={regions}
-            venues={venues}
-            sommelierNotes={sommelierNotes}
-            onUpdateWine={handleUpdateWine}
-            onSaveSommelierNote={handleSaveSommelierNote}
-            onOpenPublicPortfolio={(impId) => switchCenter('guest', impId)}
-          />
-        )}
+          {center === 'partner' && (
+            <PartnerView
+              lang={lang}
+              partners={INITIAL_PARTNERS}
+              activePartnerId={activePartnerId}
+              onSelectPartner={setActivePartnerId}
+              wines={wines}
+              producers={INITIAL_PRODUCERS}
+              regions={regions}
+              venues={venues}
+              sommelierNotes={sommelierNotes}
+              onUpdateWine={handleUpdateWine}
+              onSaveSommelierNote={handleSaveSommelierNote}
+              onOpenPublicPortfolio={(impId) => switchCenter('guest', impId)}
+            />
+          )}
 
-        {center === 'ops' && (
-          <OpsView
-            partners={INITIAL_PARTNERS}
-            venues={venues}
-            wines={wines}
-            producers={INITIAL_PRODUCERS}
-            regions={regions}
-            subAreas={INITIAL_SUB_AREAS}
-            sommelierNotes={sommelierNotes}
-            onApproveDirectWine={handleApproveDirectWine}
-            onReviewSommelierNote={handleReviewSommelierNote}
-            onConfirmRegionDraft={handleConfirmRegionDraft}
-          />
-        )}
+          {center === 'ops' && (
+            <OpsView
+              partners={INITIAL_PARTNERS}
+              venues={venues}
+              wines={wines}
+              producers={INITIAL_PRODUCERS}
+              regions={regions}
+              subAreas={INITIAL_SUB_AREAS}
+              sommelierNotes={sommelierNotes}
+              onApproveDirectWine={handleApproveDirectWine}
+              onReviewSommelierNote={handleReviewSommelierNote}
+              onConfirmRegionDraft={handleConfirmRegionDraft}
+            />
+          )}
+        </Suspense>
       </main>
 
       {/* Quiet Editorial Footer — Clean access to all 4 centers without cluttering Guest QR */}

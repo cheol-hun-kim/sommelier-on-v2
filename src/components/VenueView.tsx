@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Check,
@@ -35,6 +35,7 @@ type PartnerFilter = 'all' | 'cannonau' | 'yoonkorea' | 'som1';
 
 interface VenueViewProps {
   lang: Language;
+  initialTab?: VenueMenuTab;
   venues: VenueProfile[];
   activeVenue: VenueProfile;
   onSelectVenue: (venueId: string) => void;
@@ -58,6 +59,7 @@ interface VenueViewProps {
 
 export const VenueView: React.FC<VenueViewProps> = ({
   lang,
+  initialTab = 'pick',
   venues,
   activeVenue,
   onSelectVenue,
@@ -70,7 +72,16 @@ export const VenueView: React.FC<VenueViewProps> = ({
   onAddDirectWine,
   onPreviewGuest,
 }) => {
-  const [tab, setTab] = useState<VenueMenuTab>('pick');
+  const [tab, setTab] = useState<VenueMenuTab>(initialTab);
+  const copyGuestTimerRef = useRef<number | null>(null);
+  const copyStaffTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyGuestTimerRef.current) window.clearTimeout(copyGuestTimerRef.current);
+      if (copyStaffTimerRef.current) window.clearTimeout(copyStaffTimerRef.current);
+    };
+  }, []);
   const [partnerFilter, setPartnerFilter] = useState<PartnerFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState<WineTypeCode | 'all'>('all');
@@ -186,7 +197,8 @@ export const VenueView: React.FC<VenueViewProps> = ({
   const handleCopyGuestLink = () => {
     void navigator.clipboard?.writeText(guestUrl);
     setCopiedGuestUrl(true);
-    window.setTimeout(() => setCopiedGuestUrl(false), 2000);
+    if (copyGuestTimerRef.current) window.clearTimeout(copyGuestTimerRef.current);
+    copyGuestTimerRef.current = window.setTimeout(() => setCopiedGuestUrl(false), 2000);
   };
 
   const handleCopyStaffLink = () => {
@@ -196,7 +208,8 @@ export const VenueView: React.FC<VenueViewProps> = ({
         : guestUrl;
     void navigator.clipboard?.writeText(url);
     setCopiedStaffLink(true);
-    window.setTimeout(() => setCopiedStaffLink(false), 2000);
+    if (copyStaffTimerRef.current) window.clearTimeout(copyStaffTimerRef.current);
+    copyStaffTimerRef.current = window.setTimeout(() => setCopiedStaffLink(false), 2000);
   };
 
   const handleAskStaffAi = (e: React.FormEvent) => {
@@ -377,7 +390,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
               <button
                 type="button"
                 onClick={() => setDirectAddOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--text-primary)] shadow-xs transition-colors hover:bg-[var(--bg-tertiary)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--text-primary)] shadow-sm transition-colors hover:bg-[var(--bg-tertiary)]"
               >
                 <Plus className="h-3.5 w-3.5 text-[#6B1D2F] dark:text-[#E59BAE]" strokeWidth={2} />
                 <span>목록에 없는 와인 직접 추가</span>
@@ -477,7 +490,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                   onClick={() => setGroupByProducer(true)}
                   className={`rounded-lg px-2.5 py-1 ${
                     groupByProducer
-                      ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                      ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                       : 'text-[var(--text-secondary)]'
                   }`}
                 >
@@ -488,7 +501,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                   onClick={() => setGroupByProducer(false)}
                   className={`rounded-lg px-2.5 py-1 ${
                     !groupByProducer
-                      ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                      ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                       : 'text-[var(--text-secondary)]'
                   }`}
                 >
@@ -879,7 +892,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                     onClick={() => setMenuMode('glass_bottle')}
                     className={`rounded-full px-3 py-1 ${
                       menuMode === 'glass_bottle'
-                        ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                        ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                         : 'text-[var(--text-secondary)]'
                     }`}
                   >
@@ -890,7 +903,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                     onClick={() => setMenuMode('by_type')}
                     className={`rounded-full px-3 py-1 ${
                       menuMode === 'by_type'
-                        ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                        ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                         : 'text-[var(--text-secondary)]'
                     }`}
                   >
@@ -904,7 +917,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                     onClick={() => setMenuLang('ko')}
                     className={`rounded-full px-3 py-1 ${
                       menuLang === 'ko'
-                        ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                        ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                         : 'text-[var(--text-secondary)]'
                     }`}
                   >
@@ -915,7 +928,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                     onClick={() => setMenuLang('en')}
                     className={`rounded-full px-3 py-1 ${
                       menuLang === 'en'
-                        ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-xs'
+                        ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                         : 'text-[var(--text-secondary)]'
                     }`}
                   >
@@ -1093,7 +1106,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
               <button
                 type="button"
                 onClick={handleCopyStaffLink}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--text-primary)] shadow-xs hover:bg-[var(--bg-tertiary)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--text-primary)] shadow-sm hover:bg-[var(--bg-tertiary)]"
               >
                 {copiedStaffLink ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copiedStaffLink ? '링크 복사됨' : '홀 직원용 링크 복사'}</span>
@@ -1379,7 +1392,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
       {/* Direct Add Wine Modal ("목록에 없는 와인") */}
       {directAddOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setDirectAddOpen(false)}
