@@ -307,7 +307,7 @@ export const App: React.FC = () => {
     <div className="flex min-h-dvh flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
       {/* Clean Single-Row Editorial Header (Sommelier On Theme Preserved) */}
       <header className="no-print sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -381,7 +381,7 @@ export const App: React.FC = () => {
               onClick={() => setTheme((prev) => (prev === 'ivory' ? 'dark' : 'ivory'))}
               title={theme === 'ivory' ? '다크 모드' : '베이지 모드'}
               aria-label="테마 전환"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]"
             >
               {theme === 'ivory' ? (
                 <Moon className="h-4 w-4" strokeWidth={1.5} />
@@ -390,11 +390,11 @@ export const App: React.FC = () => {
               )}
             </button>
 
-            <div className="inline-flex items-center text-[11px] font-semibold">
+            <div className="inline-flex h-10 items-center gap-1 text-[13px] font-semibold">
               <button
                 type="button"
                 onClick={() => setLang('ko')}
-                className={`px-1 py-0.5 ${
+                className={`h-8 px-2 ${
                   lang === 'ko'
                     ? 'text-[#6B1D2F] underline decoration-2 underline-offset-4 dark:text-[#F4B8C6]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -406,7 +406,7 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`px-1 py-0.5 ${
+                className={`h-8 px-2 ${
                   lang === 'en'
                     ? 'text-[#6B1D2F] underline decoration-2 underline-offset-4 dark:text-[#F4B8C6]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -497,7 +497,7 @@ export const App: React.FC = () => {
       </main>
 
       {/* Quiet Editorial Footer — Clean access to all 4 centers without cluttering Guest QR */}
-      <footer className="no-print mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-5 text-[11px] text-[var(--text-secondary)] sm:px-6">
+      <footer className="no-print mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] px-4 py-6 text-[13px] text-[var(--text-secondary)] sm:px-6">
         <span>
           {lang === 'ko'
             ? '소믈리에온 SOMMON · 생산자의 이야기를 매장의 테이블까지'

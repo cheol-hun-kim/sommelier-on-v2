@@ -74,6 +74,9 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
@@ -89,7 +92,7 @@
     transition: background-color 220ms ease, color 220ms ease;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2, h3, h4, .ui-title {
     word-break: keep-all;
     overflow-wrap: break-word;
     text-wrap: balance;

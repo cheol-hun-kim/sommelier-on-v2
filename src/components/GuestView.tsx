@@ -666,7 +666,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-6 safe-bottom-scroll sm:px-6">
-      <div className="somm-card rounded-3xl px-5 py-7 sm:px-8 sm:py-9">
+      <div className="somm-card rounded-3xl p-6 sm:p-8">
         {/* Venue Editorial Crest */}
         <div className="text-center">
           <div className="inline-block border-y border-[#6B1D2F]/45 px-4 py-1 text-[12px] font-bold tracking-[0.28em] text-[#6B1D2F] uppercase dark:border-[#E59BAE]/45 dark:text-[#E59BAE]">
@@ -791,12 +791,12 @@ export const GuestView: React.FC<GuestViewProps> = ({
               </div>
             </div>
 
-            {/* Category Quick Chips */}
-            <div className="flex flex-wrap gap-1.5">
+            {/* Category Equal-Width Grid */}
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
               <button
                 type="button"
                 onClick={() => setTypeFilter('all')}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                className={`inline-flex min-h-[44px] w-full items-center justify-center whitespace-nowrap rounded-xl px-2 text-[13px] font-semibold ${
                   typeFilter === 'all'
                     ? 'btn-accent'
                     : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)]'
@@ -812,13 +812,13 @@ export const GuestView: React.FC<GuestViewProps> = ({
                     key={tCode}
                     type="button"
                     onClick={() => setTypeFilter(tCode)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                    className={`inline-flex min-h-[44px] w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-2 text-[13px] font-semibold ${
                       typeFilter === tCode
                         ? 'btn-accent'
                         : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)]'
                     }`}
                   >
-                    {WINE_TYPE_META[tCode][lang]}{' '}
+                    <span>{WINE_TYPE_META[tCode][lang]}</span>
                     <span className="tabular-nums opacity-75">{cnt}</span>
                   </button>
                 );
@@ -982,21 +982,21 @@ export const GuestView: React.FC<GuestViewProps> = ({
               lang={lang}
             />
 
-            {/* Region Chips */}
-            <div className="flex flex-wrap justify-center gap-1.5">
+            {/* Region Equal Grid */}
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {regionsInCurrentGroup.map((r) => (
                 <button
                   key={r.id}
                   type="button"
                   onClick={() => setSelectedRegionId(r.id)}
-                  className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl px-2 text-[13px] font-semibold ${
                     activeRegion?.id === r.id
                       ? 'btn-accent'
                       : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)]'
                   }`}
                 >
-                  {lang === 'ko' ? r.nameKo : r.nameEn}{' '}
-                  <span className="tabular-nums opacity-80">
+                  <span className="truncate">{lang === 'ko' ? r.nameKo : r.nameEn}</span>
+                  <span className="shrink-0 tabular-nums opacity-80">
                     {producerCountsByRegion[r.id] ?? 0}
                   </span>
                 </button>

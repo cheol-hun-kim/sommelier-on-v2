@@ -427,14 +427,14 @@ export const VenueView: React.FC<VenueViewProps> = ({
                     key={card.id}
                     type="button"
                     onClick={() => setPartnerFilter(card.id)}
-                    className={`rounded-2xl p-3.5 text-left transition-all ${
+                    className={`rounded-2xl p-4 text-left transition-all ${
                       active ? 'somm-card-selected' : 'somm-card hover:opacity-90'
                     }`}
                   >
-                    <div className="text-[13px] font-bold text-[var(--text-primary)]">
+                    <div className="text-[14px] font-bold text-[var(--text-primary)]">
                       {card.title}
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                    <div className="mt-1 text-[13px] text-[var(--text-secondary)]">
                       {card.sub}
                     </div>
                   </button>
@@ -443,8 +443,8 @@ export const VenueView: React.FC<VenueViewProps> = ({
             </div>
 
             {/* Filter Bar */}
-            <div className="somm-card flex flex-wrap items-center gap-2 rounded-2xl p-3">
-              <div className="relative min-w-[200px] flex-1">
+            <div className="somm-card flex flex-col gap-2 rounded-2xl p-4 sm:flex-row sm:items-center">
+              <div className="relative flex-1">
                 <Search
                   className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
                   strokeWidth={1.5}
@@ -454,14 +454,14 @@ export const VenueView: React.FC<VenueViewProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="와인, 생산자, 품종, 페어링 검색"
-                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-1.5 pl-9 pr-3 text-[13px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
+                  className="min-h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 pl-9 pr-3 text-[14px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
                 />
               </div>
 
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value as WineTypeCode | 'all')}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 py-1.5 text-[12px] font-medium text-[var(--text-primary)]"
+                className="min-h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 text-[13px] font-medium text-[var(--text-primary)] sm:w-auto"
               >
                 <option value="all">모든 종류</option>
                 {WINE_TYPE_ORDER.map((t) => (
