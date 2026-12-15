@@ -190,7 +190,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
               <span>병 사진 미등록 와인 현황 ({missingPhotoWines.length}종)</span>
             </div>
             <p className="mt-1 text-[12px] text-[var(--text-secondary)]">
-              원본 PDF에 누끼 병 사진이 아직 없는 와인은 빈 사진으로 유지하며, 수입사 추가 사진 수령 시 연결합니다.
+              원본 PDF에 병 사진이 아직 없으면 빈 칸으로 두고, 수입사에서 사진을 받으면 바로 연결합니다.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {missingPhotoWines.slice(0, 18).map((w) => (
