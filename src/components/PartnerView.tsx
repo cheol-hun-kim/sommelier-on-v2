@@ -411,7 +411,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                   type="button"
                   onClick={() => setShareModalOpen(true)}
                   data-surface="accent"
-                  className="btn-accent flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[12px] font-semibold"
+                  className="btn-accent flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-[12px] font-semibold"
                 >
                   <QrCode className="h-3.5 w-3.5" />
                   <span>영업 링크 · QR 공유</span>
@@ -482,14 +482,14 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="와인, 생산자, 품종 검색"
-                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-1.5 pl-9 pr-3 text-[13px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-2 pl-8 pr-3 text-[13px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
                 />
               </div>
 
               <select
                 value={somImpFilter}
                 onChange={(e) => setSomImpFilter(e.target.value)}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 py-1.5 text-[12px] font-medium text-[var(--text-primary)]"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 py-2 text-[12px] font-medium text-[var(--text-primary)]"
               >
                 <option value="all">모든 수입사</option>
                 <option value="cannonau">칸노나우</option>
@@ -499,7 +499,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSomOnlyUnwritten((p) => !p)}
-                className={`rounded-xl px-3 py-1.5 text-[12px] font-semibold ${
+                className={`rounded-xl px-3 py-2 text-[12px] font-semibold ${
                   somOnlyUnwritten
                     ? 'btn-accent'
                     : 'bg-[var(--bg-tertiary)] text-[var(--text-primary)]'
@@ -559,7 +559,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
 
               {/* Sommelier Note Editor */}
               {selectedWine && (
-                <div className="somm-card h-fit rounded-2xl p-5 xl:sticky xl:top-16">
+                <div className="somm-card h-fit rounded-2xl p-6 xl:sticky xl:top-16">
                   <div className="flex items-center gap-2 text-[12px] font-bold text-[#6B1D2F] dark:text-[#E59BAE]">
                     <PenTool className="h-3.5 w-3.5" />
                     <span>소믈리에 노트 작성</span>
@@ -637,7 +637,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                     <button
                       type="submit"
                       data-surface="accent"
-                      className="btn-accent w-full rounded-xl py-2.5 text-[13px] font-semibold"
+                      className="btn-accent w-full rounded-xl py-3 text-[13px] font-semibold"
                     >
                       검수 요청으로 저장
                     </button>
@@ -715,14 +715,14 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="와인, 생산자, 품종, 페어링"
-                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-1.5 pl-8 pr-3 text-[12px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
+                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-2 pl-8 pr-3 text-[12px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
                     />
                   </div>
 
                   <select
                     value={typeFilter}
                     onChange={(e) => setTypeFilter(e.target.value as WineTypeCode | 'all')}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-2.5 py-1.5 text-[12px] text-[var(--text-primary)]"
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 py-2 text-[12px] text-[var(--text-primary)]"
                   >
                     <option value="all">모든 종류</option>
                     {WINE_TYPE_ORDER.map((t) => (
@@ -735,7 +735,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                   <select
                     value={regionFilter}
                     onChange={(e) => setRegionFilter(e.target.value)}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-2.5 py-1.5 text-[12px] text-[var(--text-primary)]"
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 py-2 text-[12px] text-[var(--text-primary)]"
                   >
                     <option value="all">모든 지역</option>
                     {regions.map((r) => (
@@ -748,7 +748,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setOnlyIncomplete((p) => !p)}
-                    className={`rounded-xl px-3 py-1.5 text-[12px] font-semibold ${
+                    className={`rounded-xl px-3 py-2 text-[12px] font-semibold ${
                       onlyIncomplete
                         ? 'btn-accent'
                         : 'border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)]'
@@ -761,7 +761,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setGroupByProducer(true)}
-                      className={`rounded-lg px-2.5 py-1 ${
+                      className={`rounded-lg px-3 py-1 ${
                         groupByProducer
                           ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                           : 'text-[var(--text-secondary)]'
@@ -772,7 +772,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setGroupByProducer(false)}
-                      className={`rounded-lg px-2.5 py-1 ${
+                      className={`rounded-lg px-3 py-1 ${
                         !groupByProducer
                           ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                           : 'text-[var(--text-secondary)]'
@@ -786,7 +786,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                 {/* Table + Right Detail Drawer (Capture 01) */}
                 <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_360px]">
                   <div className="somm-card overflow-hidden rounded-2xl">
-                    <div className="grid grid-cols-[1fr_92px_72px_58px_72px] border-b border-[var(--border-subtle)] bg-[var(--bg-tertiary)]/40 px-4 py-2.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+                    <div className="grid grid-cols-[1fr_92px_72px_58px_72px] border-b border-[var(--border-subtle)] bg-[var(--bg-tertiary)]/40 px-4 py-3 text-[11px] font-semibold text-[var(--text-secondary)]">
                       <span>와인</span>
                       <span>생산자</span>
                       <span>종류</span>
@@ -823,7 +823,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                                   <div
                                     key={w.id}
                                     onClick={() => selectWineRow(w)}
-                                    className={`grid cursor-pointer grid-cols-[1fr_92px_72px_58px_72px] items-center gap-2 px-4 py-2.5 text-[13px] transition-colors ${
+                                    className={`grid cursor-pointer grid-cols-[1fr_92px_72px_58px_72px] items-center gap-2 px-4 py-3 text-[13px] transition-colors ${
                                       active
                                         ? 'bg-[var(--bg-card-tint)]/75'
                                         : 'hover:bg-[var(--bg-tertiary)]/35'
@@ -854,7 +854,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                                     </span>
                                     <div className="text-right">
                                       {w.saleNotice ? (
-                                        <span className="rounded bg-[var(--danger-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--danger-text)]">
+                                        <span className="rounded bg-[var(--danger-bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--danger-text)]">
                                           {w.saleNotice}
                                         </span>
                                       ) : (
@@ -873,10 +873,10 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
 
                   {/* Right Inspector / Editor Drawer (Capture 01 right panel) */}
                   {selectedWine && (
-                    <div className="somm-card h-fit rounded-2xl p-5 xl:sticky xl:top-16">
+                    <div className="somm-card h-fit rounded-2xl p-6 xl:sticky xl:top-16">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+                          <div className="flex items-center gap-2 text-[11px] font-semibold text-[var(--text-secondary)]">
                             <span
                               className="h-2 w-2 rounded-full"
                               style={{ backgroundColor: WINE_TYPE_META[selectedWine.type].color }}
@@ -948,7 +948,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                                 <dt className="text-[var(--text-muted)]">{label}</dt>
                                 <dd className="text-[var(--text-primary)]">
                                   {val || (
-                                    <span className="rounded bg-[var(--gold-tint-bg)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--gold-tint-text)]">
+                                    <span className="rounded bg-[var(--gold-tint-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--gold-tint-text)]">
                                       빈칸
                                     </span>
                                   )}
@@ -971,7 +971,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                                   파트너 소믈리에 · 소믈리에 노트
                                 </span>
                               </div>
-                              <div className="mt-1.5 font-bold text-[var(--text-primary)]">
+                              <div className="mt-2 font-bold text-[var(--text-primary)]">
                                 {noteByWineId[selectedWine.id].pick}
                               </div>
                               <p className="mt-1 text-[var(--text-secondary)]">
@@ -983,7 +983,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                           <button
                             type="button"
                             onClick={() => startEditWine(selectedWine)}
-                            className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--bg-tertiary)] py-2 text-[12px] font-semibold text-[var(--text-primary)] hover:opacity-85"
+                            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--bg-tertiary)] py-2 text-[12px] font-semibold text-[var(--text-primary)] hover:opacity-85"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                             <span>와인 정보 · 빈칸 수정</span>
@@ -992,7 +992,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                       )}
 
                       {drawerTab === 'info' && isEditingWine && (
-                        <form onSubmit={handleSaveWineEdit} className="mt-4 space-y-2.5 text-[12px]">
+                        <form onSubmit={handleSaveWineEdit} className="mt-4 space-y-2 text-[12px]">
                           <div className="grid grid-cols-3 gap-2">
                             <label className="space-y-1">
                               <span className="font-semibold text-[var(--text-secondary)]">빈티지</span>
@@ -1000,7 +1000,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                                 type="text"
                                 value={draftVint}
                                 onChange={(e) => setDraftVint(e.target.value)}
-                                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[var(--text-primary)]"
+                                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-[var(--text-primary)]"
                               />
                             </label>
                             <label className="space-y-1">
@@ -1009,7 +1009,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                                 type="text"
                                 value={draftAlc}
                                 onChange={(e) => setDraftAlc(e.target.value)}
-                                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[var(--text-primary)]"
+                                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-[var(--text-primary)]"
                               />
                             </label>
                             <label className="space-y-1">
@@ -1018,7 +1018,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                                 type="text"
                                 value={draftVines}
                                 onChange={(e) => setDraftVines(e.target.value)}
-                                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[var(--text-primary)]"
+                                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-[var(--text-primary)]"
                               />
                             </label>
                           </div>
@@ -1029,7 +1029,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                               rows={2}
                               value={draftStory}
                               onChange={(e) => setDraftStory(e.target.value)}
-                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[var(--text-primary)]"
+                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-[var(--text-primary)]"
                             />
                           </label>
                           <label className="block space-y-1">
@@ -1038,7 +1038,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                               type="text"
                               value={draftNotes}
                               onChange={(e) => setDraftNotes(e.target.value)}
-                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[var(--text-primary)]"
+                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-[var(--text-primary)]"
                             />
                           </label>
                           <label className="block space-y-1">
@@ -1047,7 +1047,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                               type="text"
                               value={draftPair}
                               onChange={(e) => setDraftPair(e.target.value)}
-                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[var(--text-primary)]"
+                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-[var(--text-primary)]"
                             />
                           </label>
                           <label className="block space-y-1">
@@ -1056,7 +1056,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                               type="text"
                               value={draftVin}
                               onChange={(e) => setDraftVin(e.target.value)}
-                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[var(--text-primary)]"
+                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-[var(--text-primary)]"
                             />
                           </label>
                           <label className="block space-y-1">
@@ -1065,7 +1065,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                               type="text"
                               value={draftAging}
                               onChange={(e) => setDraftAging(e.target.value)}
-                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[var(--text-primary)]"
+                              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-[var(--text-primary)]"
                             />
                           </label>
 
@@ -1094,7 +1094,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                             <div className="font-semibold text-[var(--text-secondary)]">
                               매장 화면 안내 표시 (재고 수량은 다루지 않아요)
                             </div>
-                            <div className="mt-2 flex flex-wrap gap-1.5">
+                            <div className="mt-2 flex flex-wrap gap-2">
                               {SALE_NOTICES.map((notice) => (
                                 <button
                                   key={notice || 'none'}
@@ -1131,7 +1131,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                                       : 'selling',
                                 })
                               }
-                              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--bg-tertiary)] py-2.5 font-semibold text-[var(--text-primary)] hover:opacity-85"
+                              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--bg-tertiary)] py-3 font-semibold text-[var(--text-primary)] hover:opacity-85"
                             >
                               <RotateCcw className="h-3.5 w-3.5" />
                               <span>
@@ -1179,7 +1179,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
 
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {connectedVenues.map(({ venue, count, totalInterest }) => (
-                    <div key={venue.id} className="somm-card rounded-2xl p-5">
+                    <div key={venue.id} className="somm-card rounded-2xl p-6">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="text-[16px] font-bold text-[var(--text-primary)]">
@@ -1188,7 +1188,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                           <div className="text-[12px] text-[var(--text-secondary)]">{venue.en}</div>
                         </div>
                         {venue.isDemoExample && (
-                          <span className="rounded-full bg-[var(--bg-tertiary)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--text-muted)]">
+                          <span className="rounded-full bg-[var(--bg-tertiary)] px-3 py-0.5 text-[10px] font-semibold text-[var(--text-muted)]">
                             예시 매장
                           </span>
                         )}
@@ -1214,8 +1214,8 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
             )}
 
             {impTab === 'insights' && (
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <section className="somm-card rounded-3xl p-5">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <section className="somm-card rounded-3xl p-6">
                   <h2 className="text-[16px] font-bold text-[var(--text-primary)]">
                     손님 화면에서 많이 본 와인
                   </h2>
@@ -1226,9 +1226,9 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                     {topViewedWines.map((w, idx) => (
                       <div
                         key={w.id}
-                        className="flex items-center justify-between gap-3 py-2.5 text-[13px]"
+                        className="flex items-center justify-between gap-3 py-3 text-[13px]"
                       >
-                        <div className="flex min-w-0 items-center gap-2.5">
+                        <div className="flex min-w-0 items-center gap-2">
                           <span className="w-5 text-[11px] font-bold tabular-nums text-[var(--text-muted)]">
                             {idx + 1}
                           </span>
@@ -1249,7 +1249,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                   </div>
                 </section>
 
-                <section className="somm-card rounded-3xl p-5">
+                <section className="somm-card rounded-3xl p-6">
                   <h2 className="text-[16px] font-bold text-[var(--text-primary)]">
                     많이 보는데 설명이 빈 와인
                   </h2>
@@ -1262,7 +1262,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                       return (
                         <div
                           key={w.id}
-                          className="flex items-center justify-between gap-3 py-2.5 text-[13px]"
+                          className="flex items-center justify-between gap-3 py-3 text-[13px]"
                         >
                           <div className="min-w-0">
                             <div className="truncate font-semibold text-[var(--text-primary)]">
@@ -1320,7 +1320,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
             <p className="mt-1 text-[12px] text-[var(--text-secondary)]">
               매장과 소믈리에는 로그인 없이 휴대폰에서 바로 포트폴리오를 확인할 수 있어요.
             </p>
-            <div className="mt-5 flex justify-center">
+            <div className="mt-6 flex justify-center">
               <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-3">
                 <QrVisualSvg seed={shareUrl} size={140} />
               </div>
@@ -1338,7 +1338,7 @@ export const PartnerView: React.FC<PartnerViewProps> = ({
                   copyTimerRef.current = window.setTimeout(() => setCopiedLink(false), 2000);
                 }}
                 data-surface="accent"
-                className="btn-accent inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 font-semibold"
+                className="btn-accent inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-2 font-semibold"
               >
                 {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copiedLink ? '복사됨' : '복사'}</span>

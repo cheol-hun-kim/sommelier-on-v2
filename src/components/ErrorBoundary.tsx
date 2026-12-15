@@ -34,7 +34,7 @@ export class ErrorBoundary extends React.Component<
               type="button"
               onClick={() => window.location.reload()}
               data-surface="accent"
-              className="btn-accent mt-5 inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold"
+              className="btn-accent mt-6 inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold"
             >
               페이지 새로고침
             </button>

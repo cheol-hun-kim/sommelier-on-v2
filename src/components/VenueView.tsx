@@ -359,7 +359,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
             <button
               type="button"
               onClick={onPreviewGuest}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--bg-tertiary)] px-3 py-2 text-[12px] font-semibold text-[var(--text-primary)] transition-colors hover:opacity-85"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--bg-tertiary)] px-3 py-2 text-[12px] font-semibold text-[var(--text-primary)] transition-colors hover:opacity-85"
             >
               <Eye className="h-3.5 w-3.5 text-[#6B1D2F] dark:text-[#E59BAE]" strokeWidth={1.5} />
               <span>손님 화면 미리보기</span>
@@ -390,7 +390,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
               <button
                 type="button"
                 onClick={() => setDirectAddOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--text-primary)] shadow-sm transition-colors hover:bg-[var(--bg-tertiary)]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-2 text-[12px] font-semibold text-[var(--text-primary)] shadow-sm transition-colors hover:bg-[var(--bg-tertiary)]"
               >
                 <Plus className="h-3.5 w-3.5 text-[#6B1D2F] dark:text-[#E59BAE]" strokeWidth={2} />
                 <span>목록에 없는 와인 직접 추가</span>
@@ -398,7 +398,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
             </div>
 
             {/* Partner Filter Cards (Capture 03 top cards) */}
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {[
                 {
                   id: 'all' as PartnerFilter,
@@ -454,7 +454,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="와인, 생산자, 품종, 페어링 검색"
-                  className="min-h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 pl-9 pr-3 text-[14px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
+                  className="min-h-[48px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 pl-8 pr-3 text-[14px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
                 />
               </div>
 
@@ -474,7 +474,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
               <select
                 value={regionFilter}
                 onChange={(e) => setRegionFilter(e.target.value)}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 py-1.5 text-[12px] font-medium text-[var(--text-primary)]"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 py-2 text-[12px] font-medium text-[var(--text-primary)]"
               >
                 <option value="all">모든 지역</option>
                 {regions.map((r) => (
@@ -488,7 +488,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setGroupByProducer(true)}
-                  className={`rounded-lg px-2.5 py-1 ${
+                  className={`rounded-lg px-3 py-1 ${
                     groupByProducer
                       ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                       : 'text-[var(--text-secondary)]'
@@ -499,7 +499,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setGroupByProducer(false)}
-                  className={`rounded-lg px-2.5 py-1 ${
+                  className={`rounded-lg px-3 py-1 ${
                     !groupByProducer
                       ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] shadow-sm'
                       : 'text-[var(--text-secondary)]'
@@ -513,7 +513,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
             {/* Table + Optional Right Detail Drawer (Capture 03) */}
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
               <div className="somm-card overflow-hidden rounded-2xl">
-                <div className="grid grid-cols-[1fr_110px_84px_92px] border-b border-[var(--border-subtle)] bg-[var(--bg-tertiary)]/40 px-4 py-2.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+                <div className="grid grid-cols-[1fr_110px_84px_92px] border-b border-[var(--border-subtle)] bg-[var(--bg-tertiary)]/40 px-4 py-3 text-[11px] font-semibold text-[var(--text-secondary)]">
                   <span>와인</span>
                   <span>생산자</span>
                   <span>종류</span>
@@ -543,7 +543,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                                 <div
                                   key={w.id}
                                   onClick={() => setInspectedWineId(w.id)}
-                                  className={`grid cursor-pointer grid-cols-[1fr_110px_84px_92px] items-center gap-2 px-4 py-2.5 text-[13px] transition-colors ${
+                                  className={`grid cursor-pointer grid-cols-[1fr_110px_84px_92px] items-center gap-2 px-4 py-3 text-[13px] transition-colors ${
                                     selected
                                       ? 'bg-[var(--bg-card-tint)]/70'
                                       : 'hover:bg-[var(--bg-tertiary)]/35'
@@ -563,7 +563,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                                       </span>
                                     )}
                                     {w.saleNotice && (
-                                      <span className="shrink-0 rounded bg-[var(--gold-tint-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--gold-tint-text)]">
+                                      <span className="shrink-0 rounded bg-[var(--gold-tint-bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--gold-tint-text)]">
                                         {w.saleNotice}
                                       </span>
                                     )}
@@ -581,7 +581,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                                         e.stopPropagation();
                                         onToggleVenueWine(activeVenue.id, w.id);
                                       }}
-                                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                                      className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
                                         inList
                                           ? 'bg-[var(--bg-card-tint)] text-[#6B1D2F] dark:text-[#F4B8C6]'
                                           : 'bg-[var(--bg-tertiary)] text-[var(--text-primary)] hover:opacity-80'
@@ -603,7 +603,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                           <div
                             key={w.id}
                             onClick={() => setInspectedWineId(w.id)}
-                            className={`grid cursor-pointer grid-cols-[1fr_110px_84px_92px] items-center gap-2 px-4 py-2.5 text-[13px] ${
+                            className={`grid cursor-pointer grid-cols-[1fr_110px_84px_92px] items-center gap-2 px-4 py-3 text-[13px] ${
                               inspectedWineId === w.id
                                 ? 'bg-[var(--bg-card-tint)]/70'
                                 : 'hover:bg-[var(--bg-tertiary)]/35'
@@ -636,7 +636,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                                   e.stopPropagation();
                                   onToggleVenueWine(activeVenue.id, w.id);
                                 }}
-                                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                                className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
                                   inList
                                     ? 'bg-[var(--bg-card-tint)] text-[#6B1D2F] dark:text-[#F4B8C6]'
                                     : 'bg-[var(--bg-tertiary)] text-[var(--text-primary)]'
@@ -652,7 +652,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
               </div>
 
               {/* Right Quick Inspector Panel (Capture 03 right side) */}
-              <div className="somm-card h-fit rounded-2xl p-5 xl:sticky xl:top-16">
+              <div className="somm-card h-fit rounded-2xl p-6 xl:sticky xl:top-16">
                 {inspectedWine ? (
                   (() => {
                     const prod = producerById[inspectedWine.p];
@@ -662,7 +662,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+                            <div className="flex items-center gap-2 text-[11px] font-semibold text-[var(--text-secondary)]">
                               <span
                                 className="h-2 w-2 rounded-full"
                                 style={{ backgroundColor: WINE_TYPE_META[inspectedWine.type].color }}
@@ -707,7 +707,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                                 {val ? (
                                   val
                                 ) : (
-                                  <span className="rounded bg-[var(--gold-tint-bg)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--gold-tint-text)]">
+                                  <span className="rounded bg-[var(--gold-tint-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--gold-tint-text)]">
                                     빈칸
                                   </span>
                                 )}
@@ -731,7 +731,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                           type="button"
                           onClick={() => onToggleVenueWine(activeVenue.id, inspectedWine.id)}
                           data-surface={inList ? undefined : 'accent'}
-                          className={`mt-5 w-full rounded-xl py-2.5 text-[13px] font-semibold transition-colors ${
+                          className={`mt-6 w-full rounded-xl py-3 text-[13px] font-semibold transition-colors ${
                             inList
                               ? 'bg-[var(--bg-tertiary)] text-[var(--text-primary)]'
                               : 'btn-accent'
@@ -770,7 +770,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
               </div>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {listedWines.map((w) => {
                 const vi = venueItemMap[w.id];
                 const prod = producerById[w.p];
@@ -816,7 +816,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                               serve: e.target.value as VenueWineItem['serve'],
                             })
                           }
-                          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-[12px] font-semibold text-[var(--text-primary)]"
+                          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-1 text-[12px] font-semibold text-[var(--text-primary)]"
                         >
                           <option value="bottle">보틀</option>
                           <option value="glass">글라스</option>
@@ -830,7 +830,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                             onUpdateVenueWine(activeVenue.id, w.id, { price: e.target.value })
                           }
                           placeholder="보틀 판매가"
-                          className="w-28 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-right tabular-nums text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+                          className="w-28 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-1 text-right tabular-nums text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                         />
 
                         {(vi.serve === 'glass' || vi.serve === 'both') && (
@@ -843,7 +843,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                               })
                             }
                             placeholder="글라스 가격"
-                            className="w-24 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-right tabular-nums text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+                            className="w-24 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-1 text-right tabular-nums text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                           />
                         )}
 
@@ -852,7 +852,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                           onClick={() =>
                             onUpdateVenueWine(activeVenue.id, w.id, { show: !vi.show })
                           }
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold ${
+                          className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-semibold ${
                             vi.show
                               ? 'bg-[var(--success-bg)] text-[var(--success-text)]'
                               : 'bg-[var(--bg-tertiary)] text-[var(--text-muted)]'
@@ -866,7 +866,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                           type="button"
                           onClick={() => onToggleVenueWine(activeVenue.id, w.id)}
                           aria-label="제거"
-                          className="rounded-full p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-tertiary)] hover:text-[#8A1E33]"
+                          className="rounded-full p-2 text-[var(--text-muted)] hover:bg-[var(--bg-tertiary)] hover:text-[#8A1E33]"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -883,7 +883,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
             TAB 3: 와인 메뉴판 — A4 2-Column Editorial Print (Capture 05)
            =============================================================== */}
         {tab === 'menu' && (
-          <div className="space-y-5">
+          <div className="space-y-6">
             <div className="no-print somm-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="inline-flex rounded-full bg-[var(--bg-tertiary)] p-1 text-[12px] font-semibold">
@@ -941,7 +941,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyGuestLink}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-tertiary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--text-primary)]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-tertiary)] px-4 py-2 text-[12px] font-semibold text-[var(--text-primary)]"
                 >
                   {copiedGuestUrl ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copiedGuestUrl ? '링크 복사됨' : '손님 화면 링크 복사'}</span>
@@ -950,7 +950,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                   type="button"
                   onClick={() => window.print()}
                   data-surface="accent"
-                  className="btn-accent inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-semibold shadow-sm"
+                  className="btn-accent inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-semibold shadow-sm"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>A4 인쇄 · PDF 저장</span>
@@ -959,13 +959,13 @@ export const VenueView: React.FC<VenueViewProps> = ({
             </div>
 
             {/* A4 Sheet (Capture 05 — Centered Editorial Header + Centered QR + 2-Column Layout) */}
-            <div className="mx-auto max-w-[820px] rounded-2xl border border-[var(--border-subtle)] bg-[#FFFFFF] p-10 text-[#1C191A] shadow-md sm:p-14 print:border-0 print:p-0 print:shadow-none">
+            <div className="mx-auto max-w-[820px] rounded-2xl border border-[var(--border-subtle)] bg-[#FFFFFF] p-10 text-[#1C191A] shadow-md sm:p-12 print:border-0 print:p-0 print:shadow-none">
               <div className="text-center">
                 <div className="text-[12px] font-medium text-[#685E54]">{activeVenue.name}</div>
-                <h2 className="font-editorial mt-1.5 text-[30px] font-bold tracking-tight text-[#1C191A]">
+                <h2 className="font-editorial mt-2 text-[30px] font-bold tracking-tight text-[#1C191A]">
                   {menuLang === 'ko' ? '와인 리스트' : 'WINE LIST'}
                 </h2>
-                <div className="mt-2 inline-block border-y border-[#8c2232]/50 px-5 py-1 text-[11px] font-bold tracking-[0.28em] text-[#8c2232] uppercase">
+                <div className="mt-2 inline-block border-y border-[#8c2232]/50 px-6 py-1 text-[11px] font-bold tracking-[0.28em] text-[#8c2232] uppercase">
                   {activeVenue.en}
                 </div>
 
@@ -997,7 +997,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                           <h3 className="border-b border-[#E5DFD2] pb-1 text-[12px] font-bold text-[#8c2232]">
                             {WINE_TYPE_META[tCode][menuLang]}
                           </h3>
-                          <div className="mt-2.5 space-y-2.5">
+                          <div className="mt-2 space-y-2">
                             {items.map((w) => {
                               const prod = producerById[w.p];
                               const vi = venueItemMap[w.id];
@@ -1053,7 +1053,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                         <h3 className="border-b border-[#E5DFD2] pb-1 text-[12px] font-bold text-[#8c2232]">
                           {WINE_TYPE_META[tCode][menuLang]}
                         </h3>
-                        <div className="mt-2.5 space-y-2.5">
+                        <div className="mt-2 space-y-2">
                           {items.map((w) => {
                             const prod = producerById[w.p];
                             const vi = venueItemMap[w.id];
@@ -1106,7 +1106,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
               <button
                 type="button"
                 onClick={handleCopyStaffLink}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--text-primary)] shadow-sm hover:bg-[var(--bg-tertiary)]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-[12px] font-semibold text-[var(--text-primary)] shadow-sm hover:bg-[var(--bg-tertiary)]"
               >
                 {copiedStaffLink ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copiedStaffLink ? '링크 복사됨' : '홀 직원용 링크 복사'}</span>
@@ -1124,7 +1124,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                       value={cardSearch}
                       onChange={(e) => setCardSearch(e.target.value)}
                       placeholder="와인 또는 품종"
-                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-1.5 pl-8 pr-3 text-[12px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
+                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-2 pl-8 pr-3 text-[12px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1141,12 +1141,12 @@ export const VenueView: React.FC<VenueViewProps> = ({
                           setOpenFaqIdx(null);
                           setStaffAnswers([]);
                         }}
-                        className={`flex w-full items-start gap-2 px-3.5 py-2.5 text-left transition-colors ${
+                        className={`flex w-full items-start gap-2 px-4 py-3 text-left transition-colors ${
                           active ? 'bg-[var(--bg-card-tint)]' : 'hover:bg-[var(--bg-tertiary)]/40'
                         }`}
                       >
                         <span
-                          className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+                          className="mt-2 h-2 w-2 shrink-0 rounded-full"
                           style={{ backgroundColor: WINE_TYPE_META[w.type].color }}
                         />
                         <div className="min-w-0">
@@ -1203,7 +1203,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                     <article className="somm-card rounded-3xl p-6 sm:p-8">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-secondary)]">
+                          <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text-secondary)]">
                             <span
                               className="h-2 w-2 rounded-full"
                               style={{ backgroundColor: WINE_TYPE_META[activeCardWine.type].color }}
@@ -1263,11 +1263,11 @@ export const VenueView: React.FC<VenueViewProps> = ({
                       </div>
 
                       {/* Structured Wine Info */}
-                      <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
+                      <div className="mt-6 border-t border-[var(--border-subtle)] pt-6">
                         <h3 className="text-[12px] font-bold text-[var(--text-secondary)]">
                           와인 정보
                         </h3>
-                        <dl className="mt-2.5 space-y-2 text-[13px]">
+                        <dl className="mt-2 space-y-2 text-[13px]">
                           {[
                             ['맛', activeCardWine.notes],
                             ['양조', activeCardWine.vin],
@@ -1286,11 +1286,11 @@ export const VenueView: React.FC<VenueViewProps> = ({
 
                       {/* Producer Quick Summary */}
                       {prod && (
-                        <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
+                        <div className="mt-6 border-t border-[var(--border-subtle)] pt-6">
                           <h3 className="text-[12px] font-bold text-[var(--text-secondary)]">
                             생산자
                           </h3>
-                          <p className="mt-1.5 text-[14px] font-bold text-[var(--text-primary)]">
+                          <p className="mt-2 text-[14px] font-bold text-[var(--text-primary)]">
                             {prod.head}
                           </p>
                           {prod.facts.length > 0 && (
@@ -1304,11 +1304,11 @@ export const VenueView: React.FC<VenueViewProps> = ({
                       )}
 
                       {/* Guest Quick Q&A Accordion */}
-                      <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
+                      <div className="mt-6 border-t border-[var(--border-subtle)] pt-6">
                         <h3 className="text-[12px] font-bold text-[var(--text-secondary)]">
                           손님이 물어보면
                         </h3>
-                        <div className="mt-2.5 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)]">
+                        <div className="mt-2 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)]">
                           {quickFaqs.map((item, idx) => {
                             const open = openFaqIdx === idx;
                             return (
@@ -1337,7 +1337,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                       </div>
 
                       {/* Grounded AI Question Box (Strictly from Wine Data!) */}
-                      <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
+                      <div className="mt-6 border-t border-[var(--border-subtle)] pt-6">
                         <h3 className="text-[12px] font-bold text-[var(--text-secondary)]">
                           다른 질문
                         </h3>
@@ -1347,7 +1347,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                             value={staffQuestion}
                             onChange={(e) => setStaffQuestion(e.target.value)}
                             placeholder="예) 한우 갈비살과 어울려요? 디캔팅이 필요해요?"
-                            className="min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3.5 py-2 text-[13px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
+                            className="min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-4 py-2 text-[13px] text-[var(--text-primary)] focus:border-[#6B1D2F] focus:outline-none"
                           />
                           <button
                             type="submit"
@@ -1358,16 +1358,16 @@ export const VenueView: React.FC<VenueViewProps> = ({
                             <span>묻기</span>
                           </button>
                         </form>
-                        <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+                        <p className="mt-2 text-[11px] text-[var(--text-muted)]">
                           이 와인 자료 안에서만 답해요. 점수·가격·수상은 지어내지 않습니다.
                         </p>
 
                         {staffAnswers.length > 0 && (
-                          <div className="mt-3 space-y-2.5">
+                          <div className="mt-3 space-y-2">
                             {staffAnswers.map((item, idx) => (
                               <div
                                 key={idx}
-                                className="rounded-2xl bg-[var(--bg-tertiary)]/65 p-3.5 text-[13px]"
+                                className="rounded-2xl bg-[var(--bg-tertiary)]/65 p-4 text-[13px]"
                               >
                                 <div className="font-bold text-[var(--text-primary)]">
                                   Q. {item.q}
@@ -1435,7 +1435,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
               {similarExistingWines.length > 0 && (
                 <div className="rounded-xl bg-[var(--gold-tint-bg)] p-3 text-[12px] text-[var(--gold-tint-text)]">
                   <div className="font-bold">이미 비슷한 와인이 포트폴리오에 있어요:</div>
-                  <div className="mt-1.5 space-y-1">
+                  <div className="mt-2 space-y-1">
                     {similarExistingWines.map((sw) => (
                       <div key={sw.id} className="flex items-center justify-between gap-2">
                         <span>
@@ -1447,7 +1447,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                             if (!venueItemMap[sw.id]) onToggleVenueWine(activeVenue.id, sw.id);
                             setDirectAddOpen(false);
                           }}
-                          className="rounded-full bg-[var(--bg-secondary)] px-2.5 py-0.5 text-[11px] font-bold text-[#6B1D2F]"
+                          className="rounded-full bg-[var(--bg-secondary)] px-3 py-0.5 text-[11px] font-bold text-[#6B1D2F]"
                         >
                           이 와인 담기
                         </button>
@@ -1528,7 +1528,7 @@ export const VenueView: React.FC<VenueViewProps> = ({
                 <button
                   type="submit"
                   data-surface="accent"
-                  className="btn-accent rounded-xl px-5 py-2 font-semibold"
+                  className="btn-accent rounded-xl px-6 py-2 font-semibold"
                 >
                   우리 리스트에 직접 추가
                 </button>

@@ -308,7 +308,7 @@ export const App: React.FC = () => {
       {/* Clean Single-Row Editorial Header (Sommelier On Theme Preserved) */}
       <header className="no-print sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => switchCenter('guest', null)}
@@ -364,7 +364,7 @@ export const App: React.FC = () => {
                     key={key}
                     type="button"
                     onClick={() => switchCenter(key, null)}
-                    className={`rounded-full px-2.5 py-1 transition-colors ${
+                    className={`rounded-full px-3 py-1 transition-colors ${
                       center === key
                         ? 'bg-[var(--bg-card-tint)] text-[#6B1D2F] dark:text-[#F4B8C6]'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'

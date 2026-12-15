@@ -188,7 +188,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
         <button
           type="button"
           onClick={() => setActiveProducerId(null)}
-          className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-3.5 py-1.5 text-[12px] font-semibold text-[var(--text-primary)] shadow-sm transition-colors hover:bg-[var(--bg-tertiary)]"
+          className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-[12px] font-semibold text-[var(--text-primary)] shadow-sm transition-colors hover:bg-[var(--bg-tertiary)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
           <span>{lang === 'ko' ? '뒤로' : 'Back'}</span>
@@ -205,8 +205,8 @@ export const GuestView: React.FC<GuestViewProps> = ({
             </div>
           )}
 
-          <div className="p-6 sm:p-9">
-            <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-secondary)]">
+          <div className="p-6 sm:p-8">
+            <div className="flex items-center gap-2 text-[12px] font-medium text-[var(--text-secondary)]">
               <CountryFlag code={activeProducer.country} />
               <span>{lang === 'ko' ? reg?.countryKo : reg?.countryEn}</span>
               <span>·</span>
@@ -219,13 +219,13 @@ export const GuestView: React.FC<GuestViewProps> = ({
               )}
             </div>
 
-            <h1 className="font-editorial mt-1.5 text-[28px] font-bold tracking-tight text-[var(--text-primary)]">
+            <h1 className="font-editorial mt-2 text-[28px] font-bold tracking-tight text-[var(--text-primary)]">
               {activeProducer.name}
             </h1>
             <p className="text-[14px] text-[var(--text-secondary)]">{activeProducer.ko}</p>
 
             {/* 3-Column Metadata Strip */}
-            <div className="mt-5 grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] py-3.5">
+            <div className="mt-6 grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] py-3">
               <div className="pr-3">
                 <div className="text-[11px] font-medium text-[var(--text-muted)]">
                   {lang === 'ko' ? '마을' : 'Village'}
@@ -269,11 +269,11 @@ export const GuestView: React.FC<GuestViewProps> = ({
 
             {/* Field Photo Gallery */}
             {activeProducer.photos.length > 1 && (
-              <div className="mt-7">
+              <div className="mt-8">
                 <h2 className="text-[12px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
                   {lang === 'ko' ? '사진' : 'Photos'}
                 </h2>
-                <div className="mt-2.5 flex gap-2.5 overflow-x-auto pb-2">
+                <div className="mt-2 flex gap-2 overflow-x-auto pb-2">
                   {activeProducer.photos.map((photo, idx) => (
                     <img
                       key={photo}
@@ -288,11 +288,11 @@ export const GuestView: React.FC<GuestViewProps> = ({
 
             {/* Facts ("알아 둘 것") */}
             {activeProducer.facts.length > 0 && (
-              <div className="mt-7">
+              <div className="mt-8">
                 <h2 className="text-[12px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
                   {lang === 'ko' ? '알아 둘 것' : 'Good to Know'}
                 </h2>
-                <ul className="mt-2.5 space-y-2 text-[14px] leading-[1.6] text-[var(--text-primary)]">
+                <ul className="mt-2 space-y-2 text-[14px] leading-[1.6] text-[var(--text-primary)]">
                   {activeProducer.facts.map((fact, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="text-[var(--text-muted)]">—</span>
@@ -305,7 +305,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
 
             {/* Mini Location Map */}
             {reg && (
-              <div className="mt-7 border-t border-[var(--border-subtle)] pt-6">
+              <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
                 <h2 className="text-[12px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
                   {lang === 'ko' ? '어디에 있나요' : 'Location'}
                 </h2>
@@ -397,11 +397,11 @@ export const GuestView: React.FC<GuestViewProps> = ({
       <div className="mx-auto max-w-2xl px-4 py-6 safe-bottom-scroll sm:px-6">
         <article className="somm-card overflow-hidden rounded-3xl">
           {/* Editorial Floating Bottle Hero Stage (Capture 07) */}
-          <div className="relative border-b border-[var(--border-subtle)] bg-gradient-to-b from-[var(--bg-tertiary)]/40 via-[var(--bg-secondary)] to-[var(--bg-secondary)] px-6 pb-7 pt-5 sm:px-9 sm:pb-8">
+          <div className="relative border-b border-[var(--border-subtle)] bg-gradient-to-b from-[var(--bg-tertiary)]/40 via-[var(--bg-secondary)] to-[var(--bg-secondary)] px-6 pb-8 pt-6 sm:px-8 sm:pb-8">
             <button
               type="button"
               onClick={() => setActiveWineId(null)}
-              className="mb-5 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+              className="mb-6 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span>{lang === 'ko' ? '뒤로' : 'Back'}</span>
@@ -409,7 +409,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
 
             <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row sm:items-end">
               <div className="min-w-0 flex-1 text-center sm:text-left">
-                <div className="inline-flex flex-wrap items-center justify-center gap-1.5 text-[12px] font-medium text-[var(--text-secondary)] sm:justify-start">
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 text-[12px] font-medium text-[var(--text-secondary)] sm:justify-start">
                   {prod && <CountryFlag code={countryCode} />}
                   {reg && (
                     <>
@@ -438,7 +438,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                   )}
                 </h1>
 
-                <p className="mt-1.5 text-[14px] font-medium text-[var(--text-secondary)]">
+                <p className="mt-2 text-[14px] font-medium text-[var(--text-secondary)]">
                   {prod
                     ? `${prod.name} · ${prod.ko}`
                     : activeWine.directProducerName || ''}
@@ -457,12 +457,12 @@ export const GuestView: React.FC<GuestViewProps> = ({
             </div>
           </div>
 
-          <div className="p-6 sm:p-9">
+          <div className="p-6 sm:p-8">
             {/* 2-Column Editorial Spec Grid (Capture 07 — omits empty fields cleanly) */}
             {(activeWine.grapes || activeWine.app || activeWine.alc || activeWine.vines || activeWine.aging) && (
               <div className="grid grid-cols-2 border-b border-[var(--border-subtle)] text-[14px]">
                 {activeWine.grapes && (
-                  <div className="border-b border-r border-[var(--border-subtle)] py-3.5 pr-4">
+                  <div className="border-b border-r border-[var(--border-subtle)] py-3 pr-4">
                     <div className="text-[11px] font-medium text-[var(--text-muted)]">
                       {lang === 'ko' ? '품종' : 'Grapes'}
                     </div>
@@ -472,7 +472,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                   </div>
                 )}
                 {activeWine.app && (
-                  <div className="border-b border-[var(--border-subtle)] py-3.5 pl-4">
+                  <div className="border-b border-[var(--border-subtle)] py-3 pl-4">
                     <div className="text-[11px] font-medium text-[var(--text-muted)]">
                       {lang === 'ko' ? '산지' : 'Appellation'}
                     </div>
@@ -482,7 +482,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                   </div>
                 )}
                 {activeWine.alc && (
-                  <div className="border-b border-r border-[var(--border-subtle)] py-3.5 pr-4">
+                  <div className="border-b border-r border-[var(--border-subtle)] py-3 pr-4">
                     <div className="text-[11px] font-medium text-[var(--text-muted)]">
                       {lang === 'ko' ? '알코올' : 'Alcohol'}
                     </div>
@@ -492,7 +492,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                   </div>
                 )}
                 {activeWine.vines && (
-                  <div className="border-b border-[var(--border-subtle)] py-3.5 pl-4">
+                  <div className="border-b border-[var(--border-subtle)] py-3 pl-4">
                     <div className="text-[11px] font-medium text-[var(--text-muted)]">
                       {lang === 'ko' ? '수령' : 'Vine Age'}
                     </div>
@@ -502,7 +502,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                   </div>
                 )}
                 {activeWine.aging && (
-                  <div className="col-span-2 py-3.5">
+                  <div className="col-span-2 py-3">
                     <div className="text-[11px] font-medium text-[var(--text-muted)]">
                       {lang === 'ko' ? '숙성' : 'Aging'}
                     </div>
@@ -540,7 +540,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                     {note.taste}
                     {note.serve ? ` · ${note.serve}` : ''}
                   </p>
-                  <div className="mt-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+                  <div className="mt-2 text-[11px] font-medium text-[var(--text-muted)]">
                     {note.byName} · {lang === 'ko' ? '파트너 소믈리에' : 'Partner Sommelier'}
                   </div>
                 </div>
@@ -548,13 +548,13 @@ export const GuestView: React.FC<GuestViewProps> = ({
             )}
 
             {/* Tasting, Pairing, Vinification */}
-            <div className="mt-7 space-y-5">
+            <div className="mt-8 space-y-6">
               {activeWine.notes && (
                 <div>
                   <h2 className="text-[12px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
                     {lang === 'ko' ? '잔 속의 맛' : 'Tasting Notes'}
                   </h2>
-                  <p className="prose-pretty mt-1.5 text-[15px] leading-[1.68] text-[var(--text-primary)]">
+                  <p className="prose-pretty mt-2 text-[15px] leading-[1.68] text-[var(--text-primary)]">
                     {activeWine.notes}
                   </p>
                 </div>
@@ -565,7 +565,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                   <h2 className="text-[12px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
                     {lang === 'ko' ? '이렇게 즐겨요' : 'Pairing'}
                   </h2>
-                  <p className="prose-pretty mt-1.5 text-[15px] leading-[1.68] text-[var(--text-primary)]">
+                  <p className="prose-pretty mt-2 text-[15px] leading-[1.68] text-[var(--text-primary)]">
                     {activeWine.pair}
                   </p>
                 </div>
@@ -576,7 +576,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                   <h2 className="text-[12px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
                     {lang === 'ko' ? '양조' : 'Vinification'}
                   </h2>
-                  <p className="prose-pretty mt-1.5 text-[14px] leading-[1.65] text-[var(--text-primary)]">
+                  <p className="prose-pretty mt-2 text-[14px] leading-[1.65] text-[var(--text-primary)]">
                     {activeWine.vin}
                   </p>
                 </div>
@@ -593,8 +593,8 @@ export const GuestView: React.FC<GuestViewProps> = ({
 
               {/* Overseas Reference Restaurants */}
               {activeWine.refs.length > 0 && (
-                <div className="border-t border-[var(--border-subtle)] pt-5">
-                  <div className="flex items-center gap-1.5 text-[12px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
+                <div className="border-t border-[var(--border-subtle)] pt-6">
+                  <div className="flex items-center gap-2 text-[12px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
                     <Award className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>
                       {lang === 'ko'
@@ -602,7 +602,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                         : `Featured on Overseas Restaurant Lists (${activeWine.refs.length})`}
                     </span>
                   </div>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  <div className="mt-2 flex flex-wrap gap-2">
                     {activeWine.refs.slice(0, 12).map((refName) => (
                       <span
                         key={refName}
@@ -617,14 +617,14 @@ export const GuestView: React.FC<GuestViewProps> = ({
 
               {/* Producer Card */}
               {prod && (
-                <div className="border-t border-[var(--border-subtle)] pt-5">
+                <div className="border-t border-[var(--border-subtle)] pt-6">
                   <div className="mb-2 text-[12px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
                     {lang === 'ko' ? '생산자' : 'Producer'}
                   </div>
                   <button
                     type="button"
                     onClick={() => openProducer(prod.id)}
-                    className="flex w-full items-center gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/60 p-3.5 text-left transition-colors hover:bg-[var(--bg-tertiary)]/70"
+                    className="flex w-full items-center gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/60 p-4 text-left transition-colors hover:bg-[var(--bg-tertiary)]/70"
                   >
                     {prod.photos[0] && (
                       <img
@@ -700,7 +700,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
 
         {/* 3 Clean Editorial Tabs: 와인 | 와인 맵 | 생산자 */}
         <div
-          className="mt-7 grid grid-cols-3 border-b border-[var(--border-subtle)]"
+          className="mt-8 grid grid-cols-3 border-b border-[var(--border-subtle)]"
           role="tablist"
         >
           {(
@@ -734,11 +734,11 @@ export const GuestView: React.FC<GuestViewProps> = ({
             TAB 1: 와인 리스트 (Capture 06 — No prices, editorial clarity)
            ======================================================= */}
         {activeTab === 'wines' && (
-          <div className="mt-5 space-y-5">
+          <div className="mt-6 space-y-6">
             {/* Serve Filter (전체 | 글라스 | 보틀) + Search */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               {!isImporterPreview && (
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   {(
                     [
                       ['all', '전체', 'All'],
@@ -750,7 +750,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                       key={key}
                       type="button"
                       onClick={() => setServeFilter(key)}
-                      className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
+                      className={`rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${
                         serveFilter === key
                           ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]'
                           : 'border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -776,7 +776,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                       ? '와인명, 생산자, 품종, 음식 검색'
                       : 'Search wine, producer, grape'
                   }
-                  className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-1.5 pl-8 pr-8 text-[12px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#6B1D2F] focus:outline-none"
+                  className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-2 pl-8 pr-8 text-[12px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#6B1D2F] focus:outline-none"
                 />
                 {searchQuery && (
                   <button
@@ -860,7 +860,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                             key={w.id}
                             type="button"
                             onClick={() => openWine(w.id)}
-                            className="group flex w-full items-start gap-3.5 py-4 text-left transition-opacity hover:opacity-85"
+                            className="group flex w-full items-start gap-4 py-4 text-left transition-opacity hover:opacity-85"
                           >
                             {w.photo && (
                               <div className="flex h-20 w-9 shrink-0 items-center justify-center">
@@ -889,7 +889,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                                 {prod?.name || w.directProducerName}
                               </div>
 
-                              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                              <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)]">
                                 {prod && <CountryFlag code={prod.country} />}
                                 {reg && (
                                   <>
@@ -907,13 +907,13 @@ export const GuestView: React.FC<GuestViewProps> = ({
                               </div>
 
                               {w.story && (
-                                <p className="prose-pretty mt-1.5 line-clamp-1 text-[13px] text-[var(--text-secondary)]">
+                                <p className="prose-pretty mt-2 line-clamp-1 text-[13px] text-[var(--text-secondary)]">
                                   {w.story}
                                 </p>
                               )}
 
                               {(note || isGlass) && (
-                                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                <div className="mt-2 flex flex-wrap items-center gap-2">
                                   {note && (
                                     <span className="rounded border border-[#6B1D2F]/50 px-2 py-0.5 text-[10px] font-bold text-[#6B1D2F] dark:border-[#E59BAE]/50 dark:text-[#E59BAE]">
                                       {lang === 'ko' ? '소믈리에 추천' : 'Sommelier Pick'}
@@ -942,14 +942,14 @@ export const GuestView: React.FC<GuestViewProps> = ({
             TAB 2: 와인 맵 (Dual-Country Tabs: 이탈리아·슬로베니아 | 프랑스)
            ======================================================= */}
         {activeTab === 'map' && (
-          <div className="mt-5 space-y-5">
+          <div className="mt-6 space-y-6">
             {/* Country Switch Tabs (only countries present in this venue's list) */}
             <div className="flex items-center gap-2">
               {availableMapGroups.includes('it_si') && (
                 <button
                   type="button"
                   onClick={() => setMapGroup('it_si')}
-                  className={`rounded-full px-4 py-1.5 text-[12px] font-semibold transition-colors ${
+                  className={`rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${
                     effectiveMapGroup === 'it_si'
                       ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]'
                       : 'border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
@@ -962,7 +962,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setMapGroup('fr')}
-                  className={`rounded-full px-4 py-1.5 text-[12px] font-semibold transition-colors ${
+                  className={`rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${
                     effectiveMapGroup === 'fr'
                       ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]'
                       : 'border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
@@ -1028,7 +1028,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                       className="max-h-64 w-full object-cover"
                     />
                     {activeRegion.photoCredit && (
-                      <span className="absolute bottom-2 right-2.5 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] text-white">
+                      <span className="absolute bottom-2 right-2.5 rounded-full bg-black/55 px-3 py-0.5 text-[10px] text-white">
                         Photo · {activeRegion.photoCredit}
                       </span>
                     )}
@@ -1041,15 +1041,15 @@ export const GuestView: React.FC<GuestViewProps> = ({
 
                 {/* Sub-areas (e.g., Loire 4 sub-appellations) */}
                 {activeRegionSubAreas.length > 0 && (
-                  <div className="mt-5 space-y-2.5">
+                  <div className="mt-6 space-y-2">
                     <div className="text-[11px] font-bold tracking-wider text-[#6B1D2F] dark:text-[#E59BAE]">
                       {lang === 'ko' ? '세부 산지 소개' : 'Sub-Regions'}
                     </div>
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {activeRegionSubAreas.map((sa) => (
                         <div
                           key={sa.name}
-                          className="rounded-2xl bg-[var(--bg-tertiary)]/55 p-3.5 text-[12px]"
+                          className="rounded-2xl bg-[var(--bg-tertiary)]/55 p-4 text-[12px]"
                         >
                           <div className="font-bold text-[var(--text-primary)]">{sa.name}</div>
                           <p className="prose-pretty mt-1 leading-relaxed text-[var(--text-secondary)]">
@@ -1062,7 +1062,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                 )}
 
                 {/* Producers in Region */}
-                <div className="mt-5 divide-y divide-[var(--border-subtle)]">
+                <div className="mt-6 divide-y divide-[var(--border-subtle)]">
                   {activeRegionProducers.map((prod) => {
                     const cnt = visibleWines.filter((w) => w.p === prod.id).length;
                     return (
@@ -1070,7 +1070,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                         key={prod.id}
                         type="button"
                         onClick={() => openProducer(prod.id)}
-                        className="group flex w-full items-center justify-between gap-3 py-3.5 text-left transition-opacity hover:opacity-85"
+                        className="group flex w-full items-center justify-between gap-3 py-3 text-left transition-opacity hover:opacity-85"
                       >
                         <div className="min-w-0 flex-1">
                           <div className="font-editorial text-[17px] font-bold text-[var(--text-primary)] group-hover:text-[#6B1D2F] dark:group-hover:text-[#F4B8C6]">
@@ -1101,7 +1101,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
             TAB 3: 생산자 리스트 (Grouped by Region)
            ======================================================= */}
         {activeTab === 'producers' && (
-          <div className="mt-6 space-y-7">
+          <div className="mt-6 space-y-6">
             {regions.map((reg) => {
               const regProds = visibleProducers.filter((p) => p.region === reg.id);
               if (regProds.length === 0) return null;
@@ -1125,7 +1125,7 @@ export const GuestView: React.FC<GuestViewProps> = ({
                           key={prod.id}
                           type="button"
                           onClick={() => openProducer(prod.id)}
-                          className="group flex w-full items-start gap-3.5 py-4 text-left transition-opacity hover:opacity-85"
+                          className="group flex w-full items-start gap-4 py-4 text-left transition-opacity hover:opacity-85"
                         >
                           {prod.photos[0] && (
                             <img
@@ -1143,14 +1143,14 @@ export const GuestView: React.FC<GuestViewProps> = ({
                               {prod.ko} · {prod.area} ·{' '}
                               {lang === 'ko' ? `와인 ${cnt}` : `${cnt} wines`}
                             </div>
-                            <div className="mt-1 flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                            <div className="mt-1 flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
                               <CountryFlag code={prod.country} />
                               <span>
                                 {lang === 'ko' ? reg.countryKo : reg.countryEn} ·{' '}
                                 {lang === 'ko' ? reg.nameKo : reg.nameEn}
                               </span>
                             </div>
-                            <p className="prose-pretty mt-1.5 text-[13px] text-[var(--text-secondary)]">
+                            <p className="prose-pretty mt-2 text-[13px] text-[var(--text-secondary)]">
                               {prod.head}
                             </p>
                           </div>

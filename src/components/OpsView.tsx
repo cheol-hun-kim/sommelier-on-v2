@@ -89,13 +89,13 @@ export const OpsView: React.FC<OpsViewProps> = ({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 safe-bottom-scroll sm:px-6">
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-card-tint)] px-3 py-0.5 text-[11px] font-bold text-[#6B1D2F] dark:text-[#F4B8C6]">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>소믈리에온 운영 센터</span>
           </span>
-          <h1 className="mt-1.5 text-[24px] font-bold text-[var(--text-primary)]">
+          <h1 className="mt-2 text-[24px] font-bold text-[var(--text-primary)]">
             표준 데이터 검수 · 운영 현황
           </h1>
           <p className="mt-0.5 text-[12px] text-[var(--text-secondary)]">
@@ -116,7 +116,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
               type="button"
               onClick={() => setTab(key)}
               data-surface={tab === key ? 'accent' : undefined}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 transition-colors ${
                 tab === key
                   ? 'btn-accent'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -131,7 +131,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
 
       {/* TAB 1: Overview */}
       {tab === 'overview' && (
-        <div className="space-y-5">
+        <div className="space-y-6">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               { label: '공통 와인 카드', value: `${wines.length}종` },
@@ -148,7 +148,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
             ))}
           </div>
 
-          <section className="somm-card rounded-3xl p-5 sm:p-6">
+          <section className="somm-card rounded-3xl p-4 sm:p-6">
             <h2 className="text-[16px] font-bold text-[var(--text-primary)]">
               수입사별 와인 수 · 콘텐츠 완성도
             </h2>
@@ -184,7 +184,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
             </div>
           </section>
 
-          <section className="somm-card rounded-3xl p-5 sm:p-6">
+          <section className="somm-card rounded-3xl p-4 sm:p-6">
             <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--text-primary)]">
               <ImageOff className="h-4 w-4 text-[var(--gold-accent)]" />
               <span>병 사진 미등록 와인 현황 ({missingPhotoWines.length}종)</span>
@@ -192,17 +192,17 @@ export const OpsView: React.FC<OpsViewProps> = ({
             <p className="mt-1 text-[12px] text-[var(--text-secondary)]">
               원본 PDF에 누끼 병 사진이 아직 없는 와인은 빈 사진으로 유지하며, 수입사 추가 사진 수령 시 연결합니다.
             </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className="mt-3 flex flex-wrap gap-2">
               {missingPhotoWines.slice(0, 18).map((w) => (
                 <span
                   key={w.id}
-                  className="rounded-full bg-[var(--bg-tertiary)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)]"
+                  className="rounded-full bg-[var(--bg-tertiary)] px-3 py-1 text-[11px] text-[var(--text-secondary)]"
                 >
                   {w.name} ({producerById[w.p]?.ko || w.directProducerName})
                 </span>
               ))}
               {missingPhotoWines.length > 18 && (
-                <span className="rounded-full bg-[var(--bg-tertiary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)]">
+                <span className="rounded-full bg-[var(--bg-tertiary)] px-3 py-1 text-[11px] font-semibold text-[var(--text-muted)]">
                   외 {missingPhotoWines.length - 18}종
                 </span>
               )}
@@ -213,9 +213,9 @@ export const OpsView: React.FC<OpsViewProps> = ({
 
       {/* TAB 2: Review Queue */}
       {tab === 'review' && (
-        <div className="space-y-5">
+        <div className="space-y-6">
           {/* 1. Pending Direct-Added Wines */}
-          <section className="somm-card rounded-3xl p-5 sm:p-6">
+          <section className="somm-card rounded-3xl p-4 sm:p-6">
             <h2 className="text-[16px] font-bold text-[var(--text-primary)]">
               목록 밖 와인 검수 ({pendingDirectWines.length})
             </h2>
@@ -227,7 +227,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
                 검수 대기 중인 목록 밖 와인이 없습니다. (매장 센터 &gt; 와인 고르기에서 직접 추가하면 이곳에 올라옵니다.)
               </p>
             ) : (
-              <div className="mt-4 space-y-2.5">
+              <div className="mt-4 space-y-2">
                 {pendingDirectWines.map((w) => (
                   <div
                     key={w.id}
@@ -247,7 +247,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
                         type="button"
                         onClick={() => onApproveDirectWine(w.id, 'approve')}
                         data-surface="accent"
-                        className="btn-accent inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-[12px] font-semibold"
+                        className="btn-accent inline-flex items-center gap-1 rounded-xl px-3 py-2 text-[12px] font-semibold"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         <span>공통 와인으로 등록</span>
@@ -255,7 +255,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onApproveDirectWine(w.id, 'hide')}
-                        className="inline-flex items-center gap-1 rounded-xl bg-[var(--bg-tertiary)] px-3 py-1.5 text-[12px] font-semibold text-[var(--text-primary)]"
+                        className="inline-flex items-center gap-1 rounded-xl bg-[var(--bg-tertiary)] px-3 py-2 text-[12px] font-semibold text-[var(--text-primary)]"
                       >
                         <EyeOff className="h-3.5 w-3.5" />
                         <span>숨김</span>
@@ -268,11 +268,11 @@ export const OpsView: React.FC<OpsViewProps> = ({
           </section>
 
           {/* 2. Sommelier Notes Review */}
-          <section className="somm-card rounded-3xl p-5 sm:p-6">
+          <section className="somm-card rounded-3xl p-4 sm:p-6">
             <h2 className="text-[16px] font-bold text-[var(--text-primary)]">
               파트너 소믈리에 노트 승인 ({pendingNotes.length} 대기 / {sommelierNotes.length} 전체)
             </h2>
-            <div className="mt-4 space-y-2.5">
+            <div className="mt-4 space-y-2">
               {sommelierNotes.map((n) => {
                 const w = wines.find((x) => x.id === n.w);
                 return (
@@ -298,7 +298,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
                           작성: {n.byName}
                         </span>
                       </div>
-                      <div className="mt-1.5 text-[13px] font-semibold text-[var(--text-primary)]">
+                      <div className="mt-2 text-[13px] font-semibold text-[var(--text-primary)]">
                         “{n.pick}”
                       </div>
                       <p className="mt-0.5 text-[12px] text-[var(--text-secondary)]">
@@ -314,7 +314,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
                         )
                       }
                       data-surface={n.status === 'pending' ? 'accent' : undefined}
-                      className={`shrink-0 rounded-xl px-3.5 py-1.5 text-[12px] font-semibold ${
+                      className={`shrink-0 rounded-xl px-4 py-2 text-[12px] font-semibold ${
                         n.status === 'pending'
                           ? 'btn-accent'
                           : 'bg-[var(--bg-tertiary)] text-[var(--text-primary)]'
@@ -329,7 +329,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
           </section>
 
           {/* 3. Region Draft Importer Confirmation */}
-          <section className="somm-card rounded-3xl p-5 sm:p-6">
+          <section className="somm-card rounded-3xl p-4 sm:p-6">
             <h2 className="text-[16px] font-bold text-[var(--text-primary)]">
               지역 소개 초안 · 수입사 확인 ({draftRegions.length})
             </h2>
@@ -353,7 +353,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
                           운영팀 초안 · {r.photoCredit} 확인 대기
                         </span>
                       </div>
-                      <p className="prose-pretty mt-1.5 text-[12px] text-[var(--text-secondary)]">
+                      <p className="prose-pretty mt-2 text-[12px] text-[var(--text-secondary)]">
                         {r.ko}
                       </p>
                     </div>
@@ -361,7 +361,7 @@ export const OpsView: React.FC<OpsViewProps> = ({
                       type="button"
                       onClick={() => onConfirmRegionDraft(r.id)}
                       data-surface="accent"
-                      className="btn-accent shrink-0 rounded-xl px-3.5 py-1.5 text-[12px] font-semibold"
+                      className="btn-accent shrink-0 rounded-xl px-4 py-2 text-[12px] font-semibold"
                     >
                       수입사 확인 완료 처리
                     </button>
@@ -401,11 +401,11 @@ export const OpsView: React.FC<OpsViewProps> = ({
                   {r.ko}
                 </p>
                 {subs.length > 0 && (
-                  <div className="mt-2.5 flex flex-wrap gap-1">
+                  <div className="mt-2 flex flex-wrap gap-1">
                     {subs.map((s) => (
                       <span
                         key={s.name}
-                        className="rounded-full bg-[var(--bg-tertiary)] px-2.5 py-0.5 text-[10px] font-medium text-[var(--text-primary)]"
+                        className="rounded-full bg-[var(--bg-tertiary)] px-3 py-0.5 text-[10px] font-medium text-[var(--text-primary)]"
                       >
                         {s.name}
                       </span>
