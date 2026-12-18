@@ -528,6 +528,15 @@ export const App: React.FC = () => {
               </button>
             </React.Fragment>
           ))}
+          <span className="text-[var(--text-muted)]">·</span>
+          <a
+            href="/privacy.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--text-secondary)] underline-offset-4 hover:underline"
+          >
+            {lang === 'ko' ? '개인정보처리방침' : 'Privacy Policy'}
+          </a>
         </div>
       </footer>
     </div>
